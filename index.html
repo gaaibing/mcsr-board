@@ -34,68 +34,40 @@ h2{font-size:1.73rem;font-weight:650;letter-spacing:.01em}
 .date,.day-text,.port-head,.server,.username,.score,.badge,.wx-main,.wx-facts,.sun,.sun span,.wx-facts span,.sc-head,#ttForm,.tabs,.tabs button,.totals,.plot-meta,.last-user,.latest-main,.seed,.opponent{display:flex;align-items:center}
 .date{gap:1.2rem;font-size:1.67rem;font-weight:600}
 #cWeek{border-left:1px solid #ffffff59;padding-left:1.2rem;font-size:1.37rem;color:#d7e8ff}
-#time{display:flex;align-items:baseline;line-height:1.1;gap:.9rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.055em;font-size:9.45rem;font-weight:650;margin:.55rem 0 0 -.45rem;text-shadow:0 2px 8px #0a1c3933}
+#time{display:flex;align-items:flex-start;flex:1 1 0;min-height:0;width:100%;line-height:1.1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.055em;font-size:9.45rem;font-weight:650;text-shadow:0 2px 8px #0a1c3933}
+.digits{display:flex;align-items:baseline;white-space:nowrap;margin:.55rem 0 0 -.45rem}
+#cHM{margin-right:.9rem}
 #cSec{font-size:3.25rem;color:#cae7ff;font-weight:500;letter-spacing:-.04em;min-width:2ch}
-.dial{display:none;position:absolute;width:12.3rem;left:1.7rem;top:21%;pointer-events:none}
+.dial{display:none;flex:none;width:11.6rem;height:11.6rem;max-height:100%;margin-right:1.5rem}
+.dial svg{width:100%;height:100%}
 .analog .dial{display:block}
-.analog #time{margin:auto 0 auto 12.7rem;font-size:6rem}
-.analog #cSec{font-size:2rem}
+.analog #time{align-items:center;font-size:5.9rem;margin:1.15rem 0}
+.analog .digits{margin:0}
+.analog #cSec{font-size:2.2rem;color:#e4f2ff}
+.analog .clock-info{background:linear-gradient(90deg,#05132a86,#05132a66 70%,transparent),linear-gradient(0deg,#071526e6,transparent 30%)}
+.date,.day{flex:none}
 .day{margin-top:auto;width:100%}
 .day-text{justify-content:space-between;font-size:1.28rem;font-weight:500;letter-spacing:.01em;color:#deedff}
 .track{height:.47rem;margin-top:.87rem;border-radius:1rem;background:#e0ecff40;overflow:hidden}
 #daybar{height:100%;background:linear-gradient(90deg,#8abfff,#adf1ff);border-radius:inherit}
 #toPlug{position:absolute;right:1.35rem;top:1.25rem;color:#d7eeff;background:#d3edff16}
-#cxPlugPane{display:flex;flex-direction:column;gap:1rem;height:100%;padding:1.3rem 1.5rem;background:#132337}
+#cxPlugPane{display:flex;flex-direction:column;gap:1rem;height:100%;min-width:0;padding:1.3rem 1.5rem;background:linear-gradient(116deg,#152235,#101b2b 84%)}
 .port-head{gap:1rem}
 #toTime{margin-left:auto}
 #pgFree{color:var(--green)}
 #pgFree.none{color:var(--red)}
 #pgNext,#pgSub{font-size:1.19rem;color:var(--muted)}
 #pgDevs{display:flex;overflow-x:auto;gap:.7rem;flex:1;min-height:0;touch-action:pan-x}
-.pg-card{
-  --p:0%;--fill:rgba(92,200,255,.20);
-  position:relative;overflow:hidden;isolation:isolate;
-  flex:0 0 auto;width:100px;border-radius:14px;padding:0 6px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.055);
-  transition:background .35s ease,border-color .35s ease,box-shadow .35s ease;
-}
-.pg-card::before{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:var(--p);
-  background:var(--fill);z-index:0;
-  transition:height .8s cubic-bezier(.22,.92,.26,1),background .35s ease;
-}
-.pg-card-id,.pg-card-n,.pg-card-val,.pg-card-lab{position:relative;z-index:1}
-.pg-card-id{font-size:13.5px;font-weight:800;color:#aab6c8;line-height:1;letter-spacing:.02em}
-.pg-card-n{font-size:26px;font-weight:800;color:#e6ecf6;line-height:1;letter-spacing:-.02em}
-.pg-card-val{font-size:18px;font-weight:700;color:#c3ccdb;line-height:1;font-variant-numeric:tabular-nums}
-.pg-card-lab{font-size:10px;color:#7c8698;line-height:1;white-space:nowrap}
-.pg-card.free{
-  --p:100%;--fill:linear-gradient(180deg,rgba(63,208,122,.40),rgba(63,208,122,.18));
-  background:rgba(63,208,122,.05);
-  border-color:rgba(63,208,122,.6);box-shadow:0 0 26px -10px rgba(63,208,122,.9);
-}
-.pg-card.free .pg-card-id{color:#bdf5d3}
-.pg-card.free .pg-card-n{color:#3fd07a}
-.pg-card.free .pg-card-val{color:#3fd07a}
-.pg-card.free .pg-card-lab{color:#5fd08c}
-.pg-card.soon{
-  --fill:linear-gradient(180deg,rgba(255,171,94,.20),rgba(255,171,94,.07));
-  border-color:rgba(255,171,94,.46);
-}
-.pg-card.soon .pg-card-val{color:#ffab5e}
-.pg-card.over{--fill:linear-gradient(180deg,rgba(255,107,107,.28),rgba(255,107,107,.12));border-color:rgba(255,107,107,.42)}
-.pg-card.over .pg-card-val{color:#ff8080}
-.pg-card.over .pg-card-lab{color:#c98a8a}
-.pg-card.smart{--fill:rgba(255,255,255,.055)}
-.pg-card.smart .pg-card-val{color:#8e99ab;font-size:16px}
-.pg-card.smart .pg-card-lab{color:#66707f}
-.pg-card{width:9.2rem}
-.pg-card::before{transition:none}
-.pg-card-lab,.pg-card.smart .pg-card-lab{font-size:1.1rem;color:#bccce0}
-.pg-card-val,.pg-card.smart .pg-card-val{font-size:1.5rem}
-.pg-card-n{font-size:2.35rem}
-.pg-card-id{font-size:1.22rem}
+.pg-card{--accent:var(--blue);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;flex:0 0 calc((100% - 2.8rem)/5);border-radius:1.15rem;border:1px solid #a9c2e51a;background:#1a2a3f}
+.pg-card::after{content:"";position:absolute;bottom:.9rem;left:13%;width:74%;height:.3rem;border-radius:.4rem;background:linear-gradient(90deg,var(--accent) var(--p),#354760 var(--p))}
+.pg-card.free{--accent:var(--green)}
+.pg-card.smart{--accent:#a3b7d4}
+.pg-card.soon{--accent:#ffca7a}
+.pg-card.over{--accent:var(--red)}
+.pg-card-lab,.pg-card-id{font-size:1.18rem;color:#b9cbe2}
+.pg-card-val{font-size:1.43rem;font-weight:600;color:var(--accent);white-space:nowrap}
+.pg-card-n{font-size:2.4rem;font-weight:650}
+.pg-card.free .pg-card-n{color:var(--green)}
 
 .profile{grid-area:profile;background:radial-gradient(ellipse 62% 120% at 2% 0%,#223a53,transparent 88%),linear-gradient(125deg,#17263b,#111c2d);padding-top:1.35rem}
 .player{display:flex;align-items:center;flex:1;min-height:0;gap:2rem;padding-bottom:1.35rem}
@@ -133,8 +105,11 @@ h1{font-size:3.12rem;font-weight:700;letter-spacing:-.035em;overflow:hidden;text
 .wx-facts,.sun{font-size:1.28rem;justify-content:space-between;color:var(--muted)}
 .wx-facts span,.sun span{white-space:nowrap}
 .wx-facts svg,.ws-ic{width:1.58rem;height:1.58rem;margin-right:.45rem;color:var(--blue)}
-#forecast{display:block;position:relative;margin:0 -1rem;min-height:0;height:40%;touch-action:pan-y}
-#hours{display:grid;height:100%;grid-template-columns:repeat(6,1fr)}
+#forecast{display:block;margin:0 -.8rem;min-height:0;height:41%;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+#forecast:active{cursor:grabbing}
+#forecast::-webkit-scrollbar,#pgDevs::-webkit-scrollbar{display:none}
+#hourTrack{height:100%;width:100%;position:relative;pointer-events:none}
+#hours{display:grid;height:100%}
 .hour{display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:var(--muted);font-size:1.26rem}
 .hour svg{width:2.04rem;height:2.04rem}
 .hour b{font-size:1.58rem;font-weight:620;color:var(--text);margin-top:2.58rem}
@@ -142,9 +117,11 @@ h1{font-size:3.12rem;font-weight:700;letter-spacing:-.035em;overflow:hidden;text
 .sun{border-top:1px solid var(--line);padding-top:1.02rem;justify-content:flex-start;gap:2.2rem}
 .ws-ic{color:#ffcc83;width:1.88rem;height:1.88rem}
 .ws-ic.set{color:#ffa584}
-#wxPages{display:flex;align-items:center;gap:.55rem;margin:-.9rem 0 -.9rem auto;padding:1rem 0 1rem 1rem}
-#wxPages i{border-radius:1rem;width:.6rem;height:.6rem;background:#465b76}
-#wxPages:not(.next) i:first-child,#wxPages.next i:last-child{background:var(--blue);width:1.65rem}
+#wxScroll{margin:-.75rem 0 -.75rem auto;width:6.25rem;height:3.2rem;cursor:pointer;touch-action:none}
+#wxScroll::-webkit-slider-runnable-track{background:#3a4d65;border-radius:.5rem;height:.44rem}
+#wxScroll::-webkit-slider-thumb{-webkit-appearance:none;width:2.45rem;height:.56rem;border-radius:.5rem;background:var(--blue);margin-top:-.06rem}
+#wxScroll::-moz-range-track{background:#3a4d65;border-radius:.5rem;height:.44rem}
+#wxScroll::-moz-range-thumb{background:var(--blue);width:2.45rem;height:.56rem;border-radius:.5rem;border:0}
 
 .schedule{grid-area:schedule}
 .sc-head{gap:.77rem}
@@ -196,8 +173,14 @@ h1{font-size:3.12rem;font-weight:700;letter-spacing:-.035em;overflow:hidden;text
 .split i:nth-child(1){background:#60d8ae}
 .split i:nth-child(2){background:#fb8995}
 .split i:nth-child(3){background:#8eb4fa}
-.panes{min-height:0;flex:1;position:relative;touch-action:none}
-#plot,#matches{position:absolute;left:0;top:0;right:0;bottom:0}
+.panes{min-height:0;flex:1;position:relative;touch-action:none;overflow:hidden}
+#plot,#matches{position:absolute;left:0;top:0;right:0;bottom:0;transition:transform .54s cubic-bezier(.23,.78,.26,1),opacity .46s ease}
+#matches{transform:translateY(103%);opacity:0}
+.show-list #matches{transform:translateY(0);opacity:1}
+.show-list #plot{transform:translateY(-103%);opacity:0}
+.panes [aria-hidden=true]{pointer-events:none}
+.tabs button{transition:color .3s ease}
+@media(prefers-reduced-motion:reduce){#plot,#matches{transition:none}}
 #plot{display:flex;flex-direction:column}
 .chart-box{position:relative;min-height:0;flex:1;margin-top:1.2rem}
 #eloSvg{width:100%;height:100%;position:absolute;left:0;top:0;overflow:visible}
@@ -243,7 +226,35 @@ h1{font-size:3.12rem;font-weight:700;letter-spacing:-.035em;overflow:hidden;text
 .match strong{text-align:right;font-weight:600}
 .match .seed{justify-content:center}
 .match .time{text-align:center}
-@media(min-aspect-ratio:3/2){.board{grid-template-columns:minmax(0,44fr) minmax(0,56fr)}.tile:not(.clock){padding-left:2.65rem;padding-right:2.65rem}.wx-facts,.sun{font-size:1.4rem}.stats{gap:.48rem}.match{font-size:1.46rem}}
+@media(orientation:landscape){
+  .board{grid-template-columns:minmax(0,36fr) minmax(0,8fr) minmax(0,56fr);grid-template-areas:"clock clock profile" "weather history history" "schedule history history"}
+  .weather,.schedule{padding-left:1.6rem;padding-right:1.6rem}
+  #weekStrip span{width:3.8rem}
+  .wx-facts,.sun{font-size:1.19rem}
+  .wx-facts svg,.ws-ic{margin-right:.32rem}
+  .sun{gap:1.3rem}
+  .wx-main{gap:.8rem}
+  #wBig{width:4.55rem;height:4.55rem}
+  #wTemp{font-size:4.45rem}
+  .wx-loc,.wx-side{font-size:1.21rem}
+  .wx-loc h2,.wx-side strong{font-size:1.56rem}
+  .course{grid-template-columns:1fr auto;column-gap:.5rem;row-gap:.25rem}
+  .course b{grid-column:1/-1}
+  .course span{font-size:1.2rem}
+  .profile h1{font-size:3.3rem}
+  .player{gap:1.6rem}
+  .head{width:25%;max-height:13rem}
+  #mcElo{font-size:3.78rem}
+  .stat-row{font-size:1.68rem}
+  .history{padding-left:2.35rem;padding-right:2.35rem}
+  .match{font-size:1.5rem}
+  .match time,.last-details,.last-score span{font-size:1.31rem}
+  .plot-meta{font-size:1.4rem}
+  .totals b{font-size:1.85rem}
+  .totals{font-size:1.45rem}
+  .tabs button{font-size:1.8rem}
+}
+@media(min-aspect-ratio:3/2){.tile:not(.clock){padding-left:2.25rem;padding-right:2.25rem}.wx-facts,.sun{font-size:1.32rem}.stats{gap:.48rem}}
 @media(max-aspect-ratio:6/5){.board{grid-template-rows:32fr 36fr 32fr}.player{gap:1.5rem}.tabs{gap:1.4rem}}
 @media(orientation:portrait),(max-width:640px) and (max-aspect-ratio:5/4){:root{font-size:2vw}body{overflow:auto}.board{position:relative;display:flex;flex-direction:column}.tile{flex:none}.clock,.profile{height:26rem}.weather{height:28rem}.schedule{height:23rem}.history{height:49rem}.profile{order:3}.history{order:4}}
 
@@ -257,8 +268,8 @@ h1{font-size:3.12rem;font-weight:700;letter-spacing:-.035em;overflow:hidden;text
       <canvas id="sky" width="256" height="144" aria-hidden="true"></canvas>
       <div class="clock-info">
         <div class="date"><span id="cDate"></span><span id="cWeek"></span></div>
-        <button id="time" aria-label="切换表盘"><span id="cHM">--:--</span><span id="cSec">00</span></button>
-            <div class="dial">
+        <button id="time" aria-label="切换表盘">
+              <span class="dial" aria-hidden="true">
       <svg viewBox="0 0 200 200">
         <defs>
           <radialGradient id="dialBg" cx="50%" cy="40%" r="64%">
@@ -274,8 +285,10 @@ h1{font-size:3.12rem;font-weight:700;letter-spacing:-.035em;overflow:hidden;text
         <circle cx="100" cy="100" r="5.5" fill="#5cc8ff"/>
         <circle cx="100" cy="100" r="2.2" fill="#0a0d13"/>
       </svg>
-    </div>
+    </span>
 
+          <span class="digits"><span id="cHM">--:--</span><span id="cSec">00</span></span>
+        </button>
         <div class="day">
           <div class="day-text"><span id="dayLeft"></span><span id="dayPct"></span></div>
           <div class="track"><div id="daybar"></div></div>
@@ -319,14 +332,16 @@ h1{font-size:3.12rem;font-weight:700;letter-spacing:-.035em;overflow:hidden;text
       <span><svg class="ico" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0-2.5-2.5M4 16h10a3 3 0 1 1-3 3"/></svg>风速 <b id="wWind">-- km/h</b></span>
       <span><svg class="ico" viewBox="0 0 24 24"><path d="M20 14A4 4 0 0 0 18 6.5a6.5 6.5 0 0 0-12 1A4 4 0 0 0 4 15m5-2-2 5m7-5-3 8m7-6-2 5"/></svg>降水 <b id="wPop">--%</b></span>
     </div>
-    <button id="forecast" aria-label="切换后六小时预报">
-      <span id="hours"></span>
-      <svg id="spark" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"></svg>
-    </button>
+    <div id="forecast" role="region" aria-label="逐小时预报，左右滑动" tabindex="0">
+      <div id="hourTrack">
+        <div id="hours"></div>
+        <svg id="spark" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+    </div>
     <div class="sun">
             <span><svg class="ws-ic rise" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18.5h18"/><path d="M8 18.5a4 4 0 0 1 8 0"/><path d="M12 10V4.5"/><path d="M9.6 6.9L12 4.5l2.4 2.4"/></svg>日出 <b id="wRise">--:--</b></span>
             <span><svg class="ws-ic set" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18.5h18"/><path d="M8 18.5a4 4 0 0 1 8 0"/><path d="M12 3.5V9"/><path d="M9.6 6.6L12 9l2.4-2.4"/></svg>日落 <b id="wSet">--:--</b></span>
-      <button id="wxPages" aria-label="切换逐小时预报"><i></i><i></i></button>
+      <input id="wxScroll" type="range" min="0" max="1000" value="0" aria-label="滚动逐小时预报">
     </div>
   </section>
 
@@ -372,7 +387,7 @@ h1{font-size:3.12rem;font-weight:700;letter-spacing:-.035em;overflow:hidden;text
         <div class="plot-meta"><span id="net"></span><span id="goal"></span></div>
         <div id="latest"></div>
       </div>
-      <div id="matches" hidden></div>
+      <div id="matches" aria-hidden="true"></div>
     </div>
   </section>
 </main>
@@ -651,7 +666,7 @@ const clockTime=d=>pad(d.getHours())+':'+pad(d.getMinutes());
 const hide=(id,hidden)=>$(id).hidden=hidden;
 const CX={idx:0};
 let minuteKey='',hourKey='',analog=store.get('analog',false);
-let weather=null, mcsr=null, sunTimes=[390,1110], forecastPage=0;
+let weather=null, mcsr=null, sunTimes=[390,1110];
 let currentDay='', courseKey='', plugError=false;
 function elapsedLabel(ts){
   const seconds=Math.max(0,Date.now()/1000-ts);
@@ -956,14 +971,18 @@ function paintWeather(){
   put('wPop',h.precipitation_probability[start]==null?'—':h.precipitation_probability[start]+'%');
   if(start<0||start+5>=h.time.length){
     $('hours').innerHTML='<span class="empty" style="grid-column:1/-1">暂无逐小时预报</span>';
-    $('spark').innerHTML='';hide('wxPages',true);return;
+    $('hourTrack').style.width='100%';
+    $('spark').innerHTML='';hide('wxScroll',true);return;
   }
-  const canPage=start+11<h.time.length;
-  if(!canPage)forecastPage=0;
-  hide('wxPages',!canPage);
-  $('wxPages').classList.toggle('next',!!forecastPage);
-  const first=start+6*forecastPage;
-  const ts=h.temperature_2m.slice(first,first+6);
+  // All twelve points share a time axis and temperature scale.
+  const first=start,ts=h.temperature_2m.slice(first,first+12);
+  const viewport=$('forecast');
+  if(viewport.dataset.first!==h.time[first])viewport.scrollLeft=0;
+  viewport.dataset.first=h.time[first];
+  $('hourTrack').style.width=(100*ts.length/5)+'%';
+  $('hours').style.gridTemplateColumns='repeat('+ts.length+',1fr)';
+  $('spark').setAttribute('viewBox','0 0 '+(100*ts.length)+' 30');
+  hide('wxScroll',false);
   const lo=Math.min(...ts),hi=Math.max(...ts);
   const y=v=>15-((v-(hi+lo)*.5)*18/Math.max(hi-lo,2));
   const pts=ts.map((t,i)=>[50+100*i,+y(t).toFixed(1)]);
@@ -974,10 +993,26 @@ function paintWeather(){
   }).join('');
   $('spark').innerHTML=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#7bcaff" stroke-width="2.5"/>`+
     pts.map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4.5" ry="4" stroke="#86cdff" stroke-width="2.4" fill="#14283d"/>`).join('');
+  syncForecast();
 }
-const flipWeather=()=>{forecastPage=1-forecastPage;paintWeather()};
-$('forecast').onclick=$('wxPages').onclick=flipWeather;
-swipe($('forecast'),'x',flipWeather);
+function syncForecast(){
+  const el=$('forecast'), distance=el.scrollWidth-el.clientWidth;
+  $('wxScroll').value=distance>0?Math.round(1000*el.scrollLeft/distance):0;
+}
+const rail=$('forecast');
+rail.addEventListener('scroll',syncForecast,{passive:true});
+$('wxScroll').oninput=()=>{rail.scrollLeft=(rail.scrollWidth-rail.clientWidth)*$('wxScroll').value/1000};
+// Touch and trackpad use native scroll and momentum. Allow click-and-drag with a mouse.
+let dragStart=null;
+rail.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse'||e.button!==0)return;
+  dragStart={x:e.clientX,offset:rail.scrollLeft};
+  rail.setPointerCapture(e.pointerId);
+});
+rail.addEventListener('pointermove',e=>{
+  if(dragStart&&e.pointerType==='mouse')rail.scrollLeft=dragStart.offset+dragStart.x-e.clientX;
+});
+rail.addEventListener('lostpointercapture',()=>{dragStart=null});
 async function loadWeather(){
   const url=`https://api.open-meteo.com/v1/forecast?latitude=${CFG.lat}&longitude=${CFG.lng}`
     +'&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m'
@@ -1067,7 +1102,7 @@ function paintMCSR(){
 }
 // Fit the range to actual scores. Target information lives outside the plot.
 function drawChart(){
-  if(!mcsr||$('plot').hidden)return;
+  if(!mcsr)return;
   const svg=$('eloSvg'),box=$('chartBox');
   const w=box.clientWidth,h=box.clientHeight;
   if(!w||!h)return;
@@ -1149,11 +1184,12 @@ function armSwap(){
 }
 function selectView(i){
   active=i;
-  hide('plot',!!i);hide('matches',!i);
+  $('panes').classList.toggle('show-list',!!i);
+  $('plot').setAttribute('aria-hidden',String(!!i));
+  $('matches').setAttribute('aria-hidden',String(!i));
   $('chartTab').setAttribute('aria-pressed',String(!i));
   $('listTab').setAttribute('aria-pressed',String(!!i));
   if(!autoplay)store.set('view',i);
-  if(!i)drawChart();
   armSwap();
 }
 function rotation(){
@@ -1218,7 +1254,7 @@ function resume(){
   drawChart();
 }
 window.addEventListener('resize',()=>{
-  clearTimeout(resize);resize=setTimeout(drawChart,160);
+  clearTimeout(resize);resize=setTimeout(()=>{drawChart();syncForecast()},160);
 });
 document.addEventListener('visibilitychange',()=>document.hidden?suspend():resume());
 window.addEventListener('pagehide',suspend);
