@@ -7,139 +7,51 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="看板">
-<meta name="theme-color" content="#07080c">
-<title>看板</title>
+<meta name="theme-color" content="#080e18">
+<title>加冰 · 宿舍看板</title>
 <style>
-:root{
-  --bg:#07080c;--tile-1:#171c27;--tile-2:#0e1219;--tile-3:#0a0d13;
-  --line:rgba(255,255,255,.085);--line-soft:rgba(255,255,255,.05);
-  --text:#eef1f7;--dim:#8b95ab;--dim-2:#646d82;
-  --tier:#c9ccd6;--tier-soft:rgba(201,204,214,.14);
-  --warm:#ffab5e;--cool:#5cc8ff;
-  --win:#3ddc84;--lose:#ff5d6c;--draw:#4aa8ff;
-}
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden}
-body{
-  background:var(--bg);color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",Arial,sans-serif;
-  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;user-select:none;position:relative;
-}
-body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(110% 70% at 8% -8%,rgba(92,200,255,.10),transparent 55%),
-             radial-gradient(85% 65% at 104% 104%,rgba(160,108,255,.09),transparent 60%);
-}
-.board{
-  position:relative;z-index:1;height:100vh;height:100dvh;
-  display:grid;grid-template-columns:repeat(24,1fr);grid-template-rows:repeat(20,1fr);
-  gap:15px;padding:17px;
-}
-.tile{
-  position:relative;border-radius:28px;padding:20px 24px;
-  background:linear-gradient(163deg,var(--tile-1) 0%,var(--tile-2) 52%,var(--tile-3) 100%);
-  border:1px solid var(--line);
-  box-shadow:0 24px 52px -28px rgba(0,0,0,.95),0 2px 6px -2px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);
-  overflow:hidden;display:flex;flex-direction:column;
-  animation:tileIn .95s cubic-bezier(.19,1.28,.32,1) both;
-  transition:transform .55s cubic-bezier(.34,1.5,.64,1),border-color .4s ease,box-shadow .5s ease;
-}
-.tile::after{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 30%);opacity:.8;
-}
-@keyframes tileIn{0%{opacity:0;transform:translateY(28px) scale(.955)}60%{opacity:1}100%{opacity:1;transform:none}}
-
-/* 拼贴布局：24 列 / 20 行。顶行两卡各占一半，下面一行左窄右宽，分割线错开 180px */
-.clock{grid-area:1/1/8/13;animation-delay:.04s}
-.weather{grid-area:8/1/16/9;animation-delay:.1s}
-.schedule{grid-area:16/1/21/9;animation-delay:.16s}
-.mcsr{grid-area:1/13/8/25;animation-delay:.22s}
-.swap{grid-area:8/9/21/25;animation-delay:.28s;padding:0;overflow:hidden}
-
-/* ============ 时钟 ============ */
-/* 时钟：513px 宽，圆盘在左、日期时间在右。与充电桩左右堆叠 */
-.clock{padding:0;overflow:hidden}
-.cx-stack{position:absolute;inset:0;overflow:hidden}
-.cx-pane{
-  position:absolute;inset:0;display:flex;
-  transform:translateY(100%);opacity:0;pointer-events:none;
-  transition:transform .52s cubic-bezier(.22,.92,.26,1),opacity .4s ease;
-  will-change:transform;
-}
-.cx-pane.on{transform:none;opacity:1;pointer-events:auto}
-.cx-pane.up{transform:translateY(-100%);opacity:0;pointer-events:none}
-.cx-pane.down{transform:translateY(100%);opacity:0;pointer-events:none}
-.cx-clock{flex-direction:row;align-items:center;gap:22px;padding:20px 24px}
-.dial{width:clamp(96px,18vh,136px);flex:0 0 auto;aspect-ratio:1/1}
-.dial svg{width:100%;height:100%;display:block;overflow:visible}
-.clock-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;margin-top:0}
-.c-date{font-size:clamp(18px,2.7vh,26px);font-weight:700;letter-spacing:-.01em;color:#fff;line-height:1.15;text-align:left;white-space:nowrap}
-.c-date b{color:#fff}
-.c-sub{font-size:clamp(13px,1.8vh,17px);color:var(--dim);letter-spacing:.02em;text-align:left;white-space:nowrap}
-.c-time{font-size:clamp(34px,5.4vh,50px);font-weight:600;letter-spacing:-.03em;line-height:1;margin-top:6px;text-align:left}
-.c-time small{font-size:.4em;font-weight:500;color:var(--dim-2);margin-left:.12em}
-.daybar{height:5px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:11px}
-.daybar span{
-  display:block;height:100%;border-radius:99px;width:0;
-  background:linear-gradient(90deg,rgba(92,200,255,.9),rgba(160,108,255,.9));
-  box-shadow:0 0 14px rgba(92,200,255,.5);transition:width 1s cubic-bezier(.22,.9,.28,1);
-}
-.daybar-meta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:11.5px;color:var(--dim-2);letter-spacing:.03em;white-space:nowrap;overflow:hidden}
-
-/* ============ 天气 ============ */
-.w-head{display:flex;align-items:center;gap:13px}
-.w-temp{
-  font-size:clamp(36px,6vh,56px);line-height:.9;font-weight:600;letter-spacing:-.04em;flex:0 0 auto;
-  background:linear-gradient(180deg,#fff,#9fd8ff);-webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.w-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
-.w-big{width:52px;height:52px;flex:0 0 auto;margin-left:auto;opacity:.96}
-.w-big svg{width:100%;height:100%;display:block;overflow:visible}
-.w-city{font-size:16px;font-weight:700;color:#e6ecf6;white-space:nowrap}
-.w-desc{font-size:14px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.w-facts{
-  display:grid;grid-template-columns:1fr 1fr;column-gap:12px;row-gap:2px;
-  margin-top:10px;padding-top:9px;border-top:1px solid var(--line-soft);
-}
-.w-fact{font-size:13px;color:var(--dim-2);white-space:nowrap}
-.w-fact b{color:#c4cddd;font-weight:600}
-.w-chart{
-  position:relative;flex:1;min-height:96px;margin-top:4px;
-  overflow-x:auto;overflow-y:hidden;touch-action:pan-x;
-  -webkit-overflow-scrolling:touch;scrollbar-width:none;
-}
-.w-chart::-webkit-scrollbar{display:none}
-.w-chart svg{display:block;height:100%;overflow:visible}
-.w-sun{
-  display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:8px;margin-top:2px;
-  border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--dim-2);
-  white-space:nowrap;overflow:hidden;
-}
-.w-sun span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.w-sun b{color:#c4cddd;font-weight:600}
-.ws-ic{width:16px;height:16px;flex:0 0 auto}
-.ws-ic.rise{color:#ffc46b}
-.ws-ic.set{color:#ff8f61}
-
-/* ============ 充电桩 ============ */
-.pg{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px;padding:14px 0 12px 16px}
-.pg-head{display:flex;align-items:baseline;gap:9px;padding-right:16px}
-.pg-title{font-size:15px;font-weight:800;color:#e6ecf6;letter-spacing:.02em;white-space:nowrap}
-.pg-free{font-size:12.5px;font-weight:800;color:#3fd07a;white-space:nowrap}
-.pg-free.none{color:#7c8698}
-.pg-next{font-size:11px;color:var(--dim-2);white-space:nowrap;font-variant-numeric:tabular-nums}
-.pg-next b{color:#ffab5e;font-weight:700}
-.pg-sub{margin-left:auto;font-size:11px;color:var(--dim-2);white-space:nowrap}
-.pg-devs{
-  display:flex;gap:8px;align-items:stretch;flex:1;min-height:0;
-  overflow-x:auto;overflow-y:hidden;touch-action:pan-x;
-  -webkit-overflow-scrolling:touch;scrollbar-width:none;
-  padding-right:16px;
-  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);
-  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);
-}
-.pg-devs::-webkit-scrollbar{display:none}
+/* A 4:3 landscape screen is the design size. All measurements follow its short edge. */
+:root{color-scheme:dark;--bg:#080e18;--text:#f2f6fc;--muted:#a7b7ce;--low:#90a3bd;--blue:#88ceff;--tier:#ffd078;--line:rgba(170,200,240,.13);--green:#68e2b2;--red:#ff8d96;--panel:#121e2e;--pad:2.05rem;--gap:1.25rem;font:1vw/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;font-size:min(1vw,1.39vh)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body,button,input,h1,h2{margin:0;padding:0;color:inherit;font:inherit}
+body{background:var(--bg);color:var(--text);font-size:1.45rem;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;overflow:hidden}
+button,input{border:0;background:none;-webkit-appearance:none;appearance:none;border-radius:0}
+button{cursor:pointer;touch-action:manipulation}
+button:active{opacity:.72}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+input{min-width:0;-webkit-user-select:text;user-select:text}
+svg,img,canvas{display:block}
+h2{font-size:1.73rem;font-weight:650;letter-spacing:.01em}
+.ico,.ws-ic{width:1.8rem;height:1.8rem;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
+.square{display:grid;place-items:center;width:3.65rem;height:3.65rem;border-radius:1.1rem;color:var(--muted);background:#ffffff0b}
+.board{display:grid;position:fixed;inset:0;top:0;bottom:0;left:0;right:0;grid-template-columns:minmax(0,46fr) minmax(0,54fr);grid-template-rows:minmax(0,34fr) minmax(0,36fr) minmax(0,30fr);grid-template-areas:"clock profile" "weather history" "schedule history";gap:var(--gap);padding:1.45rem;padding-top:max(1.45rem,env(safe-area-inset-top));padding-bottom:max(1.45rem,env(safe-area-inset-bottom));padding-left:max(1.45rem,env(safe-area-inset-left));padding-right:max(1.45rem,env(safe-area-inset-right))}
+.tile{position:relative;min-width:0;min-height:0;overflow:hidden;background:linear-gradient(116deg,#152235,#101b2b 84%);border-radius:2.05rem;box-shadow:inset 0 0 0 1px #c4ddff12;padding:1.65rem var(--pad);display:flex;flex-direction:column}
+.clock{grid-area:clock;padding:0;background:#122b54;touch-action:pan-x}
+#sky,#cxClockPane,.clock-info{position:absolute;left:0;top:0;width:100%;height:100%}
+#sky{image-rendering:-webkit-optimize-contrast;image-rendering:pixelated}
+.clock-info{padding:2.2rem 2.35rem 1.95rem;display:flex;flex-direction:column;align-items:flex-start;background:linear-gradient(90deg,#05132a8c,transparent 82%),linear-gradient(0deg,#071526e6,transparent 30%);color:#fff}
+.date,.day-text,.port-head,.server,.username,.score,.badge,.wx-main,.wx-facts,.sun,.sun span,.wx-facts span,.sc-head,#ttForm,.tabs,.tabs button,.totals,.plot-meta,.last-user,.latest-main,.seed,.opponent{display:flex;align-items:center}
+.date{gap:1.2rem;font-size:1.67rem;font-weight:600}
+#cWeek{border-left:1px solid #ffffff59;padding-left:1.2rem;font-size:1.37rem;color:#d7e8ff}
+#time{display:flex;align-items:baseline;line-height:1.1;gap:.9rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.055em;font-size:9.45rem;font-weight:650;margin:.55rem 0 0 -.45rem;text-shadow:0 2px 8px #0a1c3933}
+#cSec{font-size:3.25rem;color:#cae7ff;font-weight:500;letter-spacing:-.04em;min-width:2ch}
+.dial{display:none;position:absolute;width:12.3rem;left:1.7rem;top:21%;pointer-events:none}
+.analog .dial{display:block}
+.analog #time{margin:auto 0 auto 12.7rem;font-size:6rem}
+.analog #cSec{font-size:2rem}
+.day{margin-top:auto;width:100%}
+.day-text{justify-content:space-between;font-size:1.28rem;font-weight:500;letter-spacing:.01em;color:#deedff}
+.track{height:.47rem;margin-top:.87rem;border-radius:1rem;background:#e0ecff40;overflow:hidden}
+#daybar{height:100%;background:linear-gradient(90deg,#8abfff,#adf1ff);border-radius:inherit}
+#toPlug{position:absolute;right:1.35rem;top:1.25rem;color:#d7eeff;background:#d3edff16}
+#cxPlugPane{display:flex;flex-direction:column;gap:1rem;height:100%;padding:1.3rem 1.5rem;background:#132337}
+.port-head{gap:1rem}
+#toTime{margin-left:auto}
+#pgFree{color:var(--green)}
+#pgFree.none{color:var(--red)}
+#pgNext,#pgSub{font-size:1.19rem;color:var(--muted)}
+#pgDevs{display:flex;overflow-x:auto;gap:.7rem;flex:1;min-height:0;touch-action:pan-x}
 .pg-card{
   --p:0%;--fill:rgba(92,200,255,.20);
   position:relative;overflow:hidden;isolation:isolate;
@@ -178,237 +90,133 @@ body::before{
 .pg-card.smart{--fill:rgba(255,255,255,.055)}
 .pg-card.smart .pg-card-val{color:#8e99ab;font-size:16px}
 .pg-card.smart .pg-card-lab{color:#66707f}
+.pg-card{width:9.2rem}
+.pg-card::before{transition:none}
+.pg-card-lab,.pg-card.smart .pg-card-lab{font-size:1.1rem;color:#bccce0}
+.pg-card-val,.pg-card.smart .pg-card-val{font-size:1.5rem}
+.pg-card-n{font-size:2.35rem}
+.pg-card-id{font-size:1.22rem}
 
-/* ============ 课表 ============ */
-.schedule{padding:13px 15px 12px;justify-content:flex-start}
-.sc-body{
-  flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
-  scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-y;
-  padding-right:2px;
-}
-.sc-body::-webkit-scrollbar{display:none}
-.sc-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px}
-.sc-title{font-size:14.5px;font-weight:700;color:#e6ecf6}
-.sc-sub{font-size:12px;color:var(--dim-2)}
-.sc-sep{height:1px;background:var(--line-soft);margin:6px 0}
-.sc-list{display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start}
-.sc-item{
-  flex:1 1 158px;min-width:0;height:52px;
-  display:flex;flex-direction:column;justify-content:center;gap:1px;
-  padding:0 11px;border-radius:12px;
-  background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.045);
-  animation:scIn .65s cubic-bezier(.19,1.28,.32,1) both;
-}
-@keyframes scIn{0%{opacity:0;transform:translateX(14px)}100%{opacity:1;transform:none}}
-.sc-item.live{
-  background:linear-gradient(100deg,rgba(255,171,94,.16),rgba(255,171,94,.05));
-  border-color:rgba(255,171,94,.34);box-shadow:0 0 30px -12px rgba(255,171,94,.6);
-}
-.sc-name{
-  font-size:16.5px;font-weight:600;color:#fff;line-height:1.2;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.sc-name .tag{
-  font-size:10px;font-weight:600;padding:1px 5px;border-radius:5px;margin-left:6px;
-  background:rgba(255,255,255,.08);color:var(--dim);vertical-align:2px;
-}
-.sc-where{
-  font-size:12px;color:#8e99ab;
-  line-height:1.3;display:flex;align-items:baseline;gap:8px;overflow:hidden;
-}
-.sc-where b{
-  flex:0 1 auto;min-width:0;color:#c6d0df;font-weight:600;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.sc-time{
-  flex:0 0 auto;font-style:normal;font-weight:700;color:var(--warm);
-  letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap;
-}
-.schedule.dense .sc-name{font-size:15px}
-.schedule.dense .sc-item{height:46px;padding:0 10px}
-.schedule.dense .sc-where{font-size:11px}
-.schedule.dense .sc-empty{height:46px}
-.sc-empty{
-  flex:1 1 100%;height:52px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:12px;color:var(--dim-2);border:1px dashed rgba(255,255,255,.08);
-  border-radius:12px;letter-spacing:.03em;
-}
-/* 课表加密锁 */
-.sc-lock{
-  position:absolute;inset:0;z-index:5;border-radius:inherit;padding:12px;
-  display:flex;align-items:center;justify-content:center;
-  background:rgba(9,12,18,.9);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  transition:opacity .45s ease;
-}
-.sc-lock.hide{opacity:0;pointer-events:none}
-.sc-lock-box{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
-.sc-lock-ic{width:19px;height:19px;color:#5f6a7c}
-.sc-lock-in{
-  width:100%;max-width:200px;height:35px;border-radius:10px;text-align:center;
-  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
-  color:#e6ecf6;font-size:13px;outline:none;font-family:inherit;
-  transition:border-color .25s ease,background .25s ease;
-}
-.sc-lock-in:focus{border-color:rgba(92,200,255,.5);background:rgba(92,200,255,.07)}
-.sc-lock-in::placeholder{color:#5f6a7c;font-size:11.5px}
-.sc-lock-msg{font-size:11px;color:#6b7484;height:14px;line-height:14px}
-.sc-lock-msg.err{color:#ff8080}
+.profile{grid-area:profile;background:radial-gradient(ellipse 62% 120% at 2% 0%,#223a53,transparent 88%),linear-gradient(125deg,#17263b,#111c2d);padding-top:1.35rem}
+.player{display:flex;align-items:center;flex:1;min-height:0;gap:2rem;padding-bottom:1.35rem}
+.head{height:100%;width:24%;object-fit:contain;max-height:12.6rem}
+.identity{min-width:0;flex:1}
+.username{gap:.85rem;line-height:1.14}
+h1{font-size:3.12rem;font-weight:700;letter-spacing:-.035em;overflow:hidden;text-overflow:ellipsis}
+.country{font-size:1.02rem;color:#c4d2e5;letter-spacing:.045em;padding:.25rem .4rem;background:#a1c9ff1a;border-radius:.42rem;font-weight:700}
+#mcRank{font-size:1.82rem;font-weight:600;color:#b8c8df;margin-left:auto}
+.score{margin:.56rem 0 .65rem;line-height:1;color:var(--tier)}
+#mcElo{font-size:3.45rem;font-weight:680;letter-spacing:-.03em}
+.unit{margin:.98rem 0 0 .54rem;font-size:1.27rem;font-weight:650;letter-spacing:.04em}
+.badge{font-size:1.49rem;margin-left:1.45rem;gap:.42rem;white-space:nowrap;border:1px solid var(--tier-line,#ffd07849);background:var(--tier-soft,#ffd07812);padding:.45rem .85rem .45rem .6rem;border-radius:2rem}
+.badge svg{width:1.65rem;height:1.65rem}
+.server{font-size:1.05rem;font-weight:650;letter-spacing:.11em;color:var(--muted);gap:.53rem}
+.server img{width:1.6rem;height:1.6rem;image-rendering:pixelated}
+#mcPeak{font-size:1.22rem;letter-spacing:0;margin-left:auto;font-weight:500}
+#mcPeak b{color:var(--tier);margin-left:.36rem}
+.stats{border-top:1px solid var(--line);padding-top:1.04rem;display:grid;gap:.54rem}
+.stat-row{display:grid;grid-template-columns:.78fr .87fr 1.06fr 1.13fr 1.14fr .95fr;text-align:center;align-items:center;font-size:1.62rem;font-weight:640}
+.stat-row span:first-child{text-align:left}
+.stat-row span:last-child{text-align:right}
+.stat-row:first-child,.stat-row span:first-child{font-size:1.23rem;color:var(--muted);font-weight:500}
+#totalRow{color:#becee3;font-size:1.51rem;font-weight:550}
+#seasonRow span:first-child{color:var(--blue)}
+.weather{grid-area:weather;justify-content:space-between}
+.wx-main{gap:1.1rem}
+#wBig{width:5rem;height:5rem}
+#wTemp{font-size:4.9rem;font-weight:610;line-height:1;letter-spacing:-.045em}
+.wx-loc,.wx-side{display:grid;gap:.36rem;font-size:1.33rem;color:var(--muted);white-space:nowrap}
+.wx-loc h2,.wx-side strong{color:var(--text)}
+.wx-side{margin-left:auto;text-align:right}
+.wx-side strong{font-size:1.68rem;font-weight:600}
+.wx-side b,.sun b,.wx-facts b{font-weight:550;color:#e0edfc;margin-left:.36rem}
+.wx-facts,.sun{font-size:1.28rem;justify-content:space-between;color:var(--muted)}
+.wx-facts span,.sun span{white-space:nowrap}
+.wx-facts svg,.ws-ic{width:1.58rem;height:1.58rem;margin-right:.45rem;color:var(--blue)}
+#forecast{display:block;position:relative;margin:0 -1rem;min-height:0;height:40%;touch-action:pan-y}
+#hours{display:grid;height:100%;grid-template-columns:repeat(6,1fr)}
+.hour{display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:var(--muted);font-size:1.26rem}
+.hour svg{width:2.04rem;height:2.04rem}
+.hour b{font-size:1.58rem;font-weight:620;color:var(--text);margin-top:2.58rem}
+#spark{position:absolute;left:0;width:100%;height:23%;bottom:24%}
+.sun{border-top:1px solid var(--line);padding-top:1.02rem;justify-content:flex-start;gap:2.2rem}
+.ws-ic{color:#ffcc83;width:1.88rem;height:1.88rem}
+.ws-ic.set{color:#ffa584}
+#wxPages{display:flex;align-items:center;gap:.55rem;margin:-.9rem 0 -.9rem auto;padding:1rem 0 1rem 1rem}
+#wxPages i{border-radius:1rem;width:.6rem;height:.6rem;background:#465b76}
+#wxPages:not(.next) i:first-child,#wxPages.next i:last-child{background:var(--blue);width:1.65rem}
 
-/* ============ MCSR ============ */
-.mcsr{flex-direction:column;align-items:stretch;gap:0;padding:15px 24px 17px}
-.mc-brand{flex:0 0 auto;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:4px;min-width:0}
-.mc-logo{width:22px;height:22px;display:block;border-radius:4px;image-rendering:pixelated;flex:0 0 auto}
-.mc-brand span{
-  font-size:11.5px;font-weight:800;letter-spacing:.13em;color:var(--dim-2);text-transform:uppercase;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.mc-main{flex:1;min-height:0;display:flex;flex-direction:row;align-items:center;gap:20px}
-.mc-head{width:clamp(100px,16vh,158px);flex:0 0 auto;display:flex;align-items:center;justify-content:center}
-.mc-head img{
-  width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.8));
-  animation:headFloat 6s ease-in-out infinite;
-}
-@keyframes headFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
-.mc-body{flex:1;display:flex;flex-direction:column;min-width:0;gap:10px;justify-content:center}
-.mc-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.mc-rank{font-size:clamp(20px,2.9vh,29px);font-weight:700;color:var(--dim)}
-.mc-flag{font-size:clamp(16px,2.2vh,21px)}
-.mc-name{
-  font-size:clamp(26px,4.2vh,44px);font-weight:700;letter-spacing:-.02em;color:#fff;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-.mc-badge{
-  display:inline-flex;align-items:center;gap:9px;padding:7px 16px 7px 12px;border-radius:99px;
-  background:var(--tier-soft);border:1px solid color-mix(in srgb,var(--tier) 36%,transparent);
-  color:var(--tier);font-size:clamp(16px,2.4vh,23px);font-weight:700;
-  box-shadow:0 0 26px -8px color-mix(in srgb,var(--tier) 60%,transparent);
-}
-.mc-badge svg{width:1em;height:1em}
-.mc-tierline{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
-.mc-score{
-  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
-  font-size:clamp(13px,1.85vh,16.5px);color:var(--dim);
-}
-.mc-score b{color:#fff;font-weight:700}
-.mc-score i{font-style:normal;color:var(--dim-2);opacity:.55}
-.mc-peak{color:var(--dim-2);display:inline-flex;align-items:center;gap:4px}
-.mc-peak b{color:var(--dim);font-weight:600}
-.mc-flame{
-  display:inline-flex;vertical-align:middle;align-items:center;gap:5px;padding:3px 10px 3px 8px;border-radius:99px;
-  background:linear-gradient(100deg,#ff8a1e,#ff3d28);color:#fff;
-  font-size:10.5px;font-weight:800;letter-spacing:.1em;line-height:1;
-  box-shadow:0 7px 20px -9px rgba(255,90,30,.95),inset 0 1px 0 rgba(255,255,255,.28);
-}
-.mc-flame svg{width:12px;height:12px;fill:#fff;flex:0 0 auto}
-.mc-rows{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:start}
-.mc-col{display:flex;flex-direction:column;gap:4px;min-width:0;padding-right:13px}
-.mc-col+.mc-col{padding-right:0;padding-left:13px;border-left:1px solid var(--line-soft)}
-.mc-tag{font-size:11px;letter-spacing:.15em;font-weight:800;color:var(--dim);text-transform:uppercase}
-.mc-vals{
-  font-size:clamp(12px,1.7vh,14px);color:#b6c0d3;
-  display:grid;grid-template-columns:1fr 1fr;column-gap:0;row-gap:1px;min-width:0;
-  position:relative;
-}
-/* 块内中线的小竖线 */
-.mc-vals::before{
-  content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;
-  background:rgba(255,255,255,.09);
-}
-.mc-vals .v{
-  display:flex;align-items:baseline;justify-content:space-between;gap:5px;
-  white-space:nowrap;overflow:hidden;padding-right:10px;
-}
-.mc-vals .v:nth-child(even){padding-right:0;padding-left:10px}
-.mc-vals b{color:#fff;font-weight:700}
-.mc-vals i{font-style:normal;color:var(--dim-2);font-size:.92em}
+.schedule{grid-area:schedule}
+.sc-head{gap:.77rem}
+.sc-head .ico{color:var(--blue)}
+#scMonth{color:var(--muted);margin-left:auto;font-size:1.34rem}
+#relock{padding:.8rem;margin:-.8rem}
+#relock svg{color:var(--low);width:1.64rem}
+#scLock{display:flex;min-height:0;flex:1;flex-direction:column;justify-content:space-between}
+#weekStrip{display:flex;justify-content:space-between;align-items:center;flex:1}
+#weekStrip span{width:4.35rem;padding:.64rem 0;text-align:center;color:var(--muted);font-size:1.22rem}
+#weekStrip b{display:block;font-size:1.9rem;margin-top:.39rem;color:#e2ebf8;font-weight:580}
+#weekStrip .today{background:#a3d8ff;color:#1a4160;border-radius:1.23rem}
+#weekStrip .today b{color:#0c233b;font-weight:700}
+#ttForm{padding-left:1.35rem;border-radius:1.19rem;background:#091422a6;border:1px solid var(--line);color:var(--muted);gap:.83rem}
+#ttForm:focus-within{border-color:#76c8ff}
+#ttForm.error{border-color:var(--red)}
+#ttForm.error input::placeholder{color:var(--red)}
+#ttForm input{flex:1;color:var(--text);outline:none;font-size:max(16px,1.43rem);width:0;line-height:1.2}
+#ttForm input::placeholder{color:#9caec8;opacity:1}
+#ttForm button{display:grid;place-items:center;width:4.2rem;height:3.9rem;color:var(--blue)}
+#courses{overflow:auto;margin:1.1rem -.3rem 0;padding:0 .3rem;scrollbar-width:thin}
+.course-day{display:flex;gap:1rem;align-items:baseline;font-size:1.24rem;font-weight:600;color:var(--blue);padding-bottom:.4rem}
+.course-day span,.course time{color:var(--muted);font-weight:400;font-size:1.21rem}
+.course-day:not(:first-child){border-top:1px solid var(--line);margin-top:.7rem;padding-top:.65rem}
+.course{display:grid;grid-template-columns:1.5fr .98fr auto;align-items:baseline;gap:.6rem;padding:.31rem 0;font-size:1.4rem}
+.course b{font-weight:600}
+.course span{color:#c6d7ec;font-size:1.28rem}
+.course.live b,.course.live time{color:var(--green)}
+.course time{white-space:nowrap}
+.course em{font-style:normal;font-size:1.15rem;margin-left:.4rem;color:var(--muted)}
+.dense .course{padding:.1rem 0;font-size:1.23rem}
+.no-course{color:var(--muted);font-size:1.38rem;margin:.16rem 0 .62rem}
 
-/* ============ 轮播 ============ */
-.swap{position:relative;touch-action:none}
-.swap-head{position:absolute;top:0;left:0;right:0;z-index:2;padding:19px 24px 0}
-.swap-body{position:absolute;inset:44px 0 0 0;overflow:hidden}
-.pane{
-  position:absolute;inset:0;padding:0 24px 34px;display:flex;flex-direction:column;
-  transform:translateY(-106%);opacity:0;pointer-events:none;
-  transition:transform .92s cubic-bezier(.22,.92,.26,1),opacity .5s ease;
-  will-change:transform;
-}
-.pane.active{transform:translateY(0);opacity:1;pointer-events:auto}
-.pane.out-down{transform:translateY(107%);opacity:0}
-
-.ch-wrap{position:relative;flex:1;min-height:0;margin-top:8px}
-/* 折线右上角：最新一局 */
-.lt-card{
-  position:absolute;bottom:6px;right:2px;top:auto;left:auto;z-index:2;pointer-events:none;width:268px;
-  display:flex;align-items:stretch;padding:9px 12px 10px;border-radius:14px;
-  background:rgba(13,17,24,.9);border:1px solid rgba(255,255,255,.075);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  box-shadow:0 12px 30px -16px rgba(0,0,0,.95);
-  font-variant-numeric:tabular-nums;
-  opacity:.85;
-}
-.lt-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;padding-right:11px}
-.lt-top{display:flex;align-items:baseline;gap:9px;margin-bottom:2px}
-.lt-res{font-size:13.5px;font-weight:800;letter-spacing:.09em}
-.lt-res.WIN{color:var(--win)}
-.lt-res.LOSE{color:var(--lose)}
-.lt-res.DRAW{color:var(--draw)}
-.lt-time{font-size:13.5px;font-weight:700;color:#c9d2e0}
-.lt-ago{margin-left:auto;font-size:11px;color:var(--dim-2);font-weight:600}
-.lt-opp{font-size:12.5px;color:var(--dim-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lt-opp i{font-style:normal;color:var(--dim-2);opacity:.7}
-.lt-opp b{color:#e4eaf3;font-weight:700}
-.lt-maps{display:flex;align-items:center;gap:7px;margin-top:3px}
-.lt-ic{width:20px;height:20px;border-radius:5px;display:block;flex:0 0 auto}
-.lt-side{
-  flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:1px;
-  padding-left:11px;border-left:1px solid rgba(255,255,255,.09);min-width:88px;
-}
-.lt-tier{font-size:9.5px;font-weight:800;letter-spacing:.12em;color:#cfd7e4;white-space:nowrap}
-.lt-elo{display:inline-flex;align-items:center;gap:5px}
-.lt-dia{width:17px;height:17px;flex:0 0 auto;color:var(--tier)}
-.lt-elo b{font-size:21px;font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.05}
-.lt-delta{font-size:10.5px;color:var(--dim-2);white-space:nowrap}
-.lt-delta b{font-weight:800}
-.lt-delta b.up{color:var(--win)}
-.lt-delta b.down{color:var(--lose)}
-.ch-wrap>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ch-y{position:absolute;left:0;font-size:12px;color:var(--dim-2);font-weight:600}
-.ch-y.hi{top:0}
-.ch-y.lo{bottom:0}
-
-.mt-head{
-  display:flex;align-items:baseline;justify-content:flex-start;gap:15px;
-  font-variant-numeric:tabular-nums;line-height:1.1;
-}
-.mt-sum{font-size:13px;color:var(--dim-2);font-weight:700;letter-spacing:.05em;white-space:nowrap;text-transform:uppercase}
-.mt-sum b{font-weight:800;margin:0 4px;color:#c3cbd9}
-.mt-k{font-size:13px;color:var(--dim-2);font-weight:700;letter-spacing:.04em;white-space:nowrap}
-.mt-k b{font-weight:800;margin-right:1px}
-.mt-k .w{color:var(--win)}
-.mt-k .l{color:var(--lose)}
-.mt-k .d{color:var(--draw)}
-.mt-list{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px;overflow:hidden}
-.mt-row{
-  display:grid;grid-template-columns:minmax(0,1fr) 62px 72px 26px 26px 56px;
-  align-items:center;gap:10px;padding:0 12px;border-radius:10px;
-  flex:1 1 0;min-height:0;
-  background:rgba(255,255,255,.026);border:1px solid rgba(255,255,255,.035);
-  animation:mtIn .55s cubic-bezier(.19,1.28,.32,1) both;
-}
-@keyframes mtIn{0%{opacity:0;transform:translateY(9px)}100%{opacity:1;transform:none}}
-.mt-res{font-size:14px;font-weight:800;letter-spacing:.09em;text-align:center}
-.mt-res.WIN{color:var(--win)}
-.mt-res.LOSE{color:var(--lose)}
-.mt-res.DRAW{color:var(--draw)}
-.mt-opp{
-  display:flex;align-items:center;gap:7px;min-width:0;
-  font-size:16px;color:#dde4f0;font-weight:500;white-space:nowrap;
-}
-.mt-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:inherit}
-.mt-time{font-size:17px;font-weight:600;color:#fff;text-align:center}
-.mt-time.dim{color:#8d96a9}
+.history{grid-area:history;padding-top:1.36rem}
+.tabs{gap:2.1rem;min-height:3.8rem}
+.tabs button{font-size:1.66rem;gap:.7rem;color:var(--low);font-weight:600;height:3.65rem}
+.tabs button[aria-pressed=true]{color:var(--text)}
+.tabs button[aria-pressed=true] svg{color:var(--blue)}
+.tabs button[aria-pressed=false]{font-weight:500}
+#mStatus{margin-left:auto;font-size:1.08rem;color:#ffc995}
+#rotate{justify-content:center;width:3.2rem;height:3.2rem;border-radius:1rem;margin-left:-1rem}
+#rotate svg{stroke-width:2.6;width:1.67rem;height:1.67rem}
+.totals{justify-content:space-between;margin:1.25rem 0 .92rem;color:var(--muted);font-size:1.32rem}
+.totals b{font-size:1.68rem;color:var(--text);margin-right:.12rem;font-weight:620}
+.totals .win b,.win{color:var(--green)}
+.totals .loss b,.loss{color:var(--red)}
+.totals .draw b,.draw{color:#95baff}
+.split{height:.56rem;width:100%;display:flex;gap:3px;overflow:hidden;border-radius:.5rem}
+.split i:nth-child(1){background:#60d8ae}
+.split i:nth-child(2){background:#fb8995}
+.split i:nth-child(3){background:#8eb4fa}
+.panes{min-height:0;flex:1;position:relative;touch-action:none}
+#plot,#matches{position:absolute;left:0;top:0;right:0;bottom:0}
+#plot{display:flex;flex-direction:column}
+.chart-box{position:relative;min-height:0;flex:1;margin-top:1.2rem}
+#eloSvg{width:100%;height:100%;position:absolute;left:0;top:0;overflow:visible}
+#emptyChart,.empty{display:grid;place-items:center;height:100%;font-size:1.33rem;color:var(--muted)}
+.plot-meta{justify-content:space-between;color:var(--muted);font-size:1.29rem;margin:1.1rem 0 1.6rem}
+.plot-meta b{font-weight:620}
+#latest{border-top:1px solid var(--line);padding-top:1.4rem}
+#latest:empty{display:none}
+.latest-main{gap:1.05rem}
+.last-result{font-size:1.62rem;font-weight:650;width:3.8rem;height:3.8rem;display:grid;place-items:center;border-radius:1.18rem;background:#93b8fe1c}
+.last-result.win{background:#54e4b31a}
+.last-result.loss{background:#ff8d961a}
+.last-user{font-size:1.69rem;font-weight:630;gap:.48rem}
+.last-user small{font-weight:400;color:var(--muted)}
+.last-details,.last-score span{font-size:1.2rem;color:var(--muted);margin-top:.38rem;display:block}
+.last-score{margin-left:auto;text-align:right;white-space:nowrap}
+.last-score b{font-size:1.8rem}
+.last-score em{font-size:1.37rem;font-style:normal;font-weight:600}
+.seed{gap:.55rem}
 .ic{
   width:24px;height:24px;border-radius:5px;
   background-image:url(data:image/png;base64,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);background-repeat:no-repeat;background-size:500% 200%;
@@ -424,29 +232,33 @@ body::before{
 .ic.i7{background-position:50% 100%}
 .ic.i8{background-position:75% 100%}
 .ic.i9{background-position:100% 100%}
-.mt-time.ff{font-size:12px;font-weight:800;letter-spacing:.07em;color:#7c8698;text-align:center}
-.mt-ago{font-size:13.5px;color:var(--dim-2);text-align:right;font-variant-numeric:tabular-nums}
+.ic{width:2.16rem;height:2.16rem;border-radius:.44rem;display:inline-block}
+.latest-main .ic{width:2.75rem;height:2.75rem}
+#matches{display:grid;grid-template-rows:repeat(10,1fr);padding-top:.88rem}
+.match{display:grid;grid-template-columns:1.7fr .42fr .7fr .74fr .5fr .54fr;gap:.59rem;align-items:center;font-size:1.3rem;border-bottom:1px solid #aec4ed11}
+.match:last-child{border-bottom:0}
+.opponent{min-width:0}
+.opponent b,.last-user b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.match time{text-align:right;color:var(--muted);font-size:1.13rem;white-space:nowrap}
+.match strong{text-align:right;font-weight:600}
+.match .seed{justify-content:center}
+.match .time{text-align:center}
+@media(min-aspect-ratio:3/2){.board{grid-template-columns:minmax(0,44fr) minmax(0,56fr)}.tile:not(.clock){padding-left:2.65rem;padding-right:2.65rem}.wx-facts,.sun{font-size:1.4rem}.stats{gap:.48rem}.match{font-size:1.46rem}}
+@media(max-aspect-ratio:6/5){.board{grid-template-rows:32fr 36fr 32fr}.player{gap:1.5rem}.tabs{gap:1.4rem}}
+@media(orientation:portrait),(max-width:640px) and (max-aspect-ratio:5/4){:root{font-size:2vw}body{overflow:auto}.board{position:relative;display:flex;flex-direction:column}.tile{flex:none}.clock,.profile{height:26rem}.weather{height:28rem}.schedule{height:23rem}.history{height:49rem}.profile{order:3}.history{order:4}}
 
-/* ============ 竖屏 ============ */
-@media (orientation:portrait){
-  html,body{overflow:auto}
-  .board{height:auto;min-height:100dvh;grid-template-columns:1fr;grid-template-rows:none;gap:13px;padding:14px}
-  .clock,.weather,.schedule,.mcsr,.swap{grid-area:auto}
-  .clock{min-height:210px}
-  .weather{min-height:330px}
-  .mcsr{min-height:260px}
-  .swap{min-height:440px}
-  .schedule{min-height:240px}
-}
+
 </style>
 </head>
 <body>
-<div class="board">
-
-  <section class="tile clock" id="clockCard">
-   <div class="cx-stack" id="cxStack">
-    <div class="cx-pane cx-clock on" id="cxClockPane">
-    <div class="dial">
+<main class="board">
+  <section class="tile clock" id="cxStack" aria-label="时钟与充电桩">
+    <div id="cxClockPane">
+      <canvas id="sky" width="256" height="144" aria-hidden="true"></canvas>
+      <div class="clock-info">
+        <div class="date"><span id="cDate"></span><span id="cWeek"></span></div>
+        <button id="time" aria-label="切换表盘"><span id="cHM">--:--</span><span id="cSec">00</span></button>
+            <div class="dial">
       <svg viewBox="0 0 200 200">
         <defs>
           <radialGradient id="dialBg" cx="50%" cy="40%" r="64%">
@@ -458,169 +270,112 @@ body::before{
         <g id="ticks"></g>
         <line id="hHour" x1="100" y1="100" x2="100" y2="52" stroke="#eef1f7" stroke-width="7" stroke-linecap="round"/>
         <line id="hMin"  x1="100" y1="100" x2="100" y2="34" stroke="#eef1f7" stroke-width="4.5" stroke-linecap="round"/>
-        <line id="hSec"  x1="100" y1="112" x2="100" y2="26" stroke="#5cc8ff" stroke-width="2" stroke-linecap="round"/>
+        <line id="hSec"  x1="100" y1="112" x2="100" y2="26" stroke="#95e8ff" stroke-width="2" stroke-linecap="round"/>
         <circle cx="100" cy="100" r="5.5" fill="#5cc8ff"/>
         <circle cx="100" cy="100" r="2.2" fill="#0a0d13"/>
       </svg>
     </div>
-    <div class="clock-info">
-      <div class="c-date" id="cDate"><span id="cYear">—</span><b id="cMD"></b></div>
-      <div class="c-sub" id="cSub">—</div>
-      <div class="c-time"><span id="cHM">--:--</span><small id="cSec">00</small></div>
-      <div class="daybar"><span id="daybar"></span></div>
-      <div class="daybar-meta"><span id="dayLeft">—</span><span id="dayPct">—</span></div>
-    </div>
-    </div>
-    <div class="cx-pane" id="cxPlugPane">
-      <div class="pg">
-        <div class="pg-head">
-          <span class="pg-title">荟9 充电桩</span>
-          <span class="pg-free" id="pgFree">—</span>
-          <span class="pg-next" id="pgNext"></span>
-          <span class="pg-sub" id="pgSub">未连接</span>
-        </div>
-        <div class="pg-devs" id="pgDevs"></div>
-      </div>
-    </div>
-   </div>
-  </section>
 
-  <section class="tile weather">
-    <div class="w-head">
-      <div class="w-temp" id="wTemp">--°</div>
-      <div class="w-meta">
-        <div class="w-city" title="武汉市洪山区">洪山区 <span style="color:var(--dim-2);font-size:11px;letter-spacing:.12em">HONGSHAN</span></div>
-        <div class="w-desc" id="wDesc">读取中</div>
-      </div>
-      <div class="w-big" id="wBig"></div>
-    </div>
-    <div class="w-facts">
-      <span class="w-fact">体感 <b id="wFeel">--°</b></span>
-      <span class="w-fact">湿度 <b id="wHum">--%</b></span>
-      <span class="w-fact">风 <b id="wWind">--</b></span>
-      <span class="w-fact">降水 <b id="wPop">--%</b></span>
-    </div>
-    <div class="w-chart">
-      <svg id="wSvg" preserveAspectRatio="none" viewBox="0 0 600 150">
-        <defs>
-          <linearGradient id="wFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#5cc8ff" stop-opacity=".28"/>
-            <stop offset="100%" stop-color="#5cc8ff" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <g id="wGrid"></g>
-        <path id="wArea" fill="url(#wFill)"></path>
-        <path id="wLine" fill="none" stroke="#5cc8ff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></path>
-        <g id="wNodes"></g>
-      </svg>
-    </div>
-    <div class="w-sun">
-      <span><svg class="ws-ic rise" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18.5h18"/><path d="M8 18.5a4 4 0 0 1 8 0"/><path d="M12 10V4.5"/><path d="M9.6 6.9L12 4.5l2.4 2.4"/></svg>日出 <b id="wRise">--:--</b></span>
-      <span><svg class="ws-ic set" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18.5h18"/><path d="M8 18.5a4 4 0 0 1 8 0"/><path d="M12 3.5V9"/><path d="M9.6 6.6L12 9l2.4-2.4"/></svg>日落 <b id="wSet">--:--</b></span>
-      <span style="margin-left:auto" class="w-range">今日 <b id="wRange">--° / --°</b></span>
-    </div>
-  </section>
-
-  <section class="tile schedule" id="schedCard">
-    <div class="sc-body">
-      <div class="sc-head"><span class="sc-title" id="todayTitle">今天</span><span class="sc-sub" id="todaySub">—</span></div>
-      <div class="sc-list" id="todayList"></div>
-      <div class="sc-sep"></div>
-      <div class="sc-head"><span class="sc-title" id="tmrTitle">明天</span><span class="sc-sub" id="tmrSub">—</span></div>
-      <div class="sc-list" id="tmrList"></div>
-    </div>
-    <div class="sc-lock" id="scLock">
-      <div class="sc-lock-box">
-        <svg class="sc-lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
-        <input id="ttPass" class="sc-lock-in" type="password" placeholder="课表已加密，输入口令" autocomplete="current-password" enterkeyhint="go">
-        <div class="sc-lock-msg" id="ttMsg"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="tile mcsr">
-    <div class="mc-brand"><span>MINECRAFT Speedrunning Ranked</span><img class="mc-logo" alt="MCSR" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAABYUlEQVR42u2cTQrCMBCFJ9ILeBAXXXgdjyF4AsFjeB0XXXgQLyDElRCE1KTTSVLyvZWiTeDxvuZnmooghBBqVs5777HhxxTn3PfzDjvmhUE5iO0PY7dGvJ4TCQIxAw2xH873YbVObqe3SbvaPsJrwttLiBsJAjEjxEJdxkd2w9fp+Dfyc+2G18euye0j1iYJArHKiKXGPyXaqZFP+Z8WHxKEQY0i1oqWoEuCQGwDiKVMHK1GFRKEQRjEPUgzk9YugnOHfBIEYh3PpFMXqzVxI0EYJDaFQ6vqQ0sKqxoSKSKSIBCrUNVYa8u1xKikXTSTIAxqaKKYu+2pjf9aa0ISBGIb2XLNjfCS2jwJArGOdxRLj2IkCIMwiJl06YcJSBAGdYaY5iHx1L0dTeGR/SAQk21XNUqcwxDjKoZQ1QAxThxKpdOHJAjEjM7N94Ybh3pBzAix8AuvqeDVFCCGEEKoI30ANkihgZDZ1T4AAAAASUVORK5CYII="></div>
-    <div class="mc-main">
-    <div class="mc-head"><img src="data:image/png;base64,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" alt="skin"></div>
-    <div class="mc-body">
-      <div class="mc-top">
-        <span class="mc-rank" id="mcRank">#—</span>
-        <span class="mc-flag">🇨🇳</span>
-        <span class="mc-name" id="mcName">gaaib1ng</span>
-      </div>
-      <div class="mc-tierline">
-        <span class="mc-badge" id="mcBadge">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l7 5v10l-7 5-7-5V7l7-5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 7.5l3.2 2.4v4.2L12 16.5l-3.2-2.4v-4.2L12 7.5z" fill="currentColor" opacity=".32"/></svg>
-          <span id="mcTier">载入中</span>
-        </span>
-        <span class="mc-score"><b id="mcElo">—</b> elo <i id="mcDot">·</i> <span class="mc-peak" id="mcPeak">—</span></span>
-      </div>
-      <div class="mc-rows">
-        <div class="mc-col"><span class="mc-tag">SEASON</span><span class="mc-vals" id="mcSeasonVals">—</span></div>
-        <div class="mc-col"><span class="mc-tag">TOTAL</span><span class="mc-vals" id="mcTotalVals">—</span></div>
-      </div>
-    </div>
-    </div>
-  </section>
-
-  <section class="tile swap">
-    <div class="swap-head">
-      <div class="mt-head" id="mtHead">
-        <span class="mt-sum">SEASON <b class="n" id="mtPlayed">282</b> MATCHES</span>
-        <span class="mt-k"><b class="w" id="mtWin">129</b>W</span>
-        <span class="mt-k"><b class="l" id="mtLose">109</b>L</span>
-        <span class="mt-k"><b class="d" id="mtDraw">44</b>D</span>
-      </div>
-    </div>
-    <div class="swap-body">
-    <div class="pane active" id="paneChart">
-      <div class="ch-wrap">
-        <svg id="eloSvg" preserveAspectRatio="none" viewBox="0 0 600 200">
-          <defs>
-            <linearGradient id="eloFill" x1="0" y1="0" x2="0" y2="1">
-              <stop id="eloFillTop" offset="0%" stop-color="#c9ccd6" stop-opacity=".42"/>
-              <stop id="eloFillBot" offset="100%" stop-color="#c9ccd6" stop-opacity=".03"/>
-            </linearGradient>
-            <filter id="eloGlow" x="-10%" y="-50%" width="120%" height="200%">
-              <feGaussianBlur stdDeviation="1.9" result="b"/>
-              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-          </defs>
-          <g id="eloGrid"></g>
-          <g id="eloSegs"></g>
-          <g id="eloTierG"></g>
-          <circle id="eloLast" r="4" fill="#c9ccd6"></circle>
-        </svg>
-        <div class="lt-card" id="ltCard">
-          <div class="lt-main">
-            <div class="lt-top">
-              <span class="lt-res" id="ltRes">—</span>
-              <span class="lt-time" id="ltTime">--:--</span>
-              <span class="lt-ago" id="ltAgo">—</span>
-            </div>
-            <div class="lt-opp"><i>vs.</i> <b id="ltOpp">—</b></div>
-            <div class="lt-maps">
-              <i class="ic lt-ic" id="ltOvw"></i>
-              <i class="ic lt-ic" id="ltNth"></i>
-            </div>
-          </div>
-          <div class="lt-side">
-            <span class="lt-tier" id="ltTier">—</span>
-            <span class="lt-elo"><svg class="lt-dia" viewBox="0 0 24 24"><path d="M12 2.5 20 12l-8 9.5L4 12z" fill="currentColor" opacity=".26"/><path d="M12 2.5 20 12l-8 9.5L4 12z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 6.6 16.3 12 12 17.4 7.7 12z" fill="currentColor" opacity=".5"/></svg><b id="ltElo">—</b></span>
-            <span class="lt-delta" id="ltDelta"></span>
-          </div>
+        <div class="day">
+          <div class="day-text"><span id="dayLeft"></span><span id="dayPct"></span></div>
+          <div class="track"><div id="daybar"></div></div>
         </div>
       </div>
+      <button class="square" id="toPlug" aria-label="查看荟9充电桩" title="荟9 充电桩">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>
+      </button>
     </div>
-
-    <div class="pane" id="paneList">
-      <div class="mt-list" id="mtList"></div>
-    </div>
+    <div id="cxPlugPane" hidden>
+      <div class="port-head"><h2>荟9 充电桩</h2><b id="pgFree"></b><span id="pgNext"></span>
+        <button class="square" id="toTime" aria-label="返回时钟"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button></div>
+      <div id="pgDevs"></div><span id="pgSub">正在连接…</span>
     </div>
   </section>
 
-</div>
+  <section class="tile profile" aria-label="MCSR Ranked">
+    <div class="player">
+      <img class="head" src="data:image/png;base64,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" alt="gaaibing-v2-navy 立体头像">
+      <div class="identity">
+        <div class="username"><h1 id="mcName">gaaib1ng</h1><span class="country">CN</span><span id="mcRank">#—</span></div>
+        <div class="score"><b id="mcElo">—</b><span class="unit">ELO</span><span class="badge">          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l7 5v10l-7 5-7-5V7l7-5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 7.5l3.2 2.4v4.2L12 16.5l-3.2-2.4v-4.2L12 7.5z" fill="currentColor" opacity=".32"/></svg> <b id="mcTier">定级中</b></span></div>
+        <div class="server"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAABYUlEQVR42u2cTQrCMBCFJ9ILeBAXXXgdjyF4AsFjeB0XXXgQLyDElRCE1KTTSVLyvZWiTeDxvuZnmooghBBqVs5777HhxxTn3PfzDjvmhUE5iO0PY7dGvJ4TCQIxAw2xH873YbVObqe3SbvaPsJrwttLiBsJAjEjxEJdxkd2w9fp+Dfyc+2G18euye0j1iYJArHKiKXGPyXaqZFP+Z8WHxKEQY0i1oqWoEuCQGwDiKVMHK1GFRKEQRjEPUgzk9YugnOHfBIEYh3PpFMXqzVxI0EYJDaFQ6vqQ0sKqxoSKSKSIBCrUNVYa8u1xKikXTSTIAxqaKKYu+2pjf9aa0ISBGIb2XLNjfCS2jwJArGOdxRLj2IkCIMwiJl06YcJSBAGdYaY5iHx1L0dTeGR/SAQk21XNUqcwxDjKoZQ1QAxThxKpdOHJAjEjM7N94Ybh3pBzAix8AuvqeDVFCCGEEKoI30ANkihgZDZ1T4AAAAASUVORK5CYII=" alt="">MCSR RANKED<span id="mcPeak"></span></div>
+      </div>
+    </div>
+    <div class="stats" role="table" aria-label="排位统计">
+      <div class="stat-row" role="row"><span></span><span>胜率</span><span>最快</span><span>平均</span><span>最高连胜</span><span>投降率</span></div>
+      <div class="stat-row" id="seasonRow" role="row"><span>本季</span></div>
+      <div class="stat-row" id="totalRow" role="row"><span>总计</span></div>
+    </div>
+  </section>
 
+  <section class="tile weather" aria-label="武汉市洪山区天气">
+    <div class="wx-main">
+      <div id="wBig"></div><b id="wTemp">--°</b>
+      <div class="wx-loc"><h2>洪山区</h2><span id="wDesc">读取中</span></div>
+      <div class="wx-side"><strong id="wRange">--° / --°</strong><span>体感 <b id="wFeel">--°</b></span></div>
+    </div>
+    <div class="wx-facts">
+      <span><svg class="ico" viewBox="0 0 24 24"><path d="M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13Z"/><path d="M9 15q0 3 3 3"/></svg>湿度 <b id="wHum">--%</b></span>
+      <span><svg class="ico" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0-2.5-2.5M4 16h10a3 3 0 1 1-3 3"/></svg>风速 <b id="wWind">-- km/h</b></span>
+      <span><svg class="ico" viewBox="0 0 24 24"><path d="M20 14A4 4 0 0 0 18 6.5a6.5 6.5 0 0 0-12 1A4 4 0 0 0 4 15m5-2-2 5m7-5-3 8m7-6-2 5"/></svg>降水 <b id="wPop">--%</b></span>
+    </div>
+    <button id="forecast" aria-label="切换后六小时预报">
+      <span id="hours"></span>
+      <svg id="spark" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </button>
+    <div class="sun">
+            <span><svg class="ws-ic rise" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18.5h18"/><path d="M8 18.5a4 4 0 0 1 8 0"/><path d="M12 10V4.5"/><path d="M9.6 6.9L12 4.5l2.4 2.4"/></svg>日出 <b id="wRise">--:--</b></span>
+            <span><svg class="ws-ic set" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18.5h18"/><path d="M8 18.5a4 4 0 0 1 8 0"/><path d="M12 3.5V9"/><path d="M9.6 6.6L12 9l2.4-2.4"/></svg>日落 <b id="wSet">--:--</b></span>
+      <button id="wxPages" aria-label="切换逐小时预报"><i></i><i></i></button>
+    </div>
+  </section>
+
+  <section class="tile schedule" aria-label="课程表">
+    <div class="sc-head">
+      <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-13 5h3"/></svg>
+      <h2>课程表</h2><span id="scMonth"></span>
+      <button id="relock" aria-label="锁定课表并忘记本机口令" hidden><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0"/></svg></button>
+    </div>
+    <div id="scLock">
+      <div id="weekStrip"></div>
+      <form id="ttForm">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 15v2"/></svg>
+        <input id="ttPass" type="password" aria-label="课表口令" placeholder="输入口令解锁课表" autocomplete="current-password" enterkeyhint="go" required>
+        <button aria-label="解锁课表" type="submit"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </form>
+    </div>
+    <div id="courses" hidden></div>
+  </section>
+
+  <section class="tile history" id="history" aria-label="排位战绩">
+    <div class="tabs">
+      <button id="chartTab" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24"><path d="m2 17 6-7 5 4 8-9m-6 0h6v6"/></svg>ELO 走势</button>
+      <button id="listTab" aria-pressed="false">近期对局</button>
+      <small id="mStatus"></small>
+      <button id="rotate" class="square" aria-label="暂停轮播" title="暂停轮播">
+        <svg class="ico" viewBox="0 0 24 24"><path id="playGlyph" d="M8 5v14m8-14v14"/></svg>
+      </button>
+    </div>
+    <div class="totals">
+      <span>本季 <b id="mtPlayed">—</b> 场</span>
+      <span class="win"><b id="mtWin">—</b> 胜</span>
+      <span class="loss"><b id="mtLose">—</b> 负</span>
+      <span class="draw"><b id="mtDraw">—</b> 平</span>
+    </div>
+    <div class="split" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="panes" id="panes">
+      <div id="plot">
+        <div class="chart-box" id="chartBox">
+          <svg id="eloSvg" aria-label="近期排位分数变化" role="img"></svg>
+          <span id="emptyChart">正在读取排位记录…</span>
+        </div>
+        <div class="plot-meta"><span id="net"></span><span id="goal"></span></div>
+        <div id="latest"></div>
+      </div>
+      <div id="matches" hidden></div>
+    </div>
+  </section>
+</main>
 <script>
 "use strict";
 const CFG = {
@@ -629,7 +384,7 @@ const CFG = {
   lat: 30.4770, lng: 114.3520,
   plugUrl: "https://hgplug.pages.dev/",   // Cloudflare Pages 中转，只返回荟9东1、东2
   semesterStart: "2026-08-31",
-  swapMs: 15000,
+  swapMs: 20000,
   periods: [
     ["08:00","08:45"],["08:55","09:40"],["10:00","10:45"],["10:55","11:40"],
     ["14:30","15:15"],["15:25","16:10"],["16:30","17:15"],["17:25","18:10"],
@@ -638,12 +393,12 @@ const CFG = {
 };
 
 const TIERS = [
-  {min:0,    max:599,  name:"Coal",      color:"#5a5f6b", noDiv:true},
+  {min:0,    max:599,  name:"Coal",      color:"#aab7ce", noDiv:true},
   {min:600,  max:899,  name:"Iron",      color:"#c9ccd6"},
-  {min:900,  max:1199, name:"Gold",      color:"#f0c14b"},
-  {min:1200, max:1499, name:"Emerald",   color:"#3fd07a"},
+  {min:900,  max:1199, name:"Gold",      color:"#ffd078"},
+  {min:1200, max:1499, name:"Emerald",   color:"#5bddb5"},
   {min:1500, max:1999, name:"Diamond",   color:"#4fc3ff"},
-  {min:2000, max:99999,name:"Netherite", color:"#a06cff", noDiv:true}
+  {min:2000, max:99999,name:"Netherite", color:"#bd9bff", noDiv:true}
 ];
 function tierOf(elo){
   const t = TIERS.find(x => elo >= x.min && elo <= x.max) || TIERS[0];
@@ -670,17 +425,6 @@ const store = {
   get(k,fb){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }catch(e){ return fb; } },
   set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
-function ago(ts){
-  const s = Date.now()/1000 - ts;
-  if (s < 60) return "now";
-  if (s < 3600) return Math.floor(s/60) + "min";
-  if (s < 86400) return Math.floor(s/3600) + "h";
-  if (s < 86400*7) return Math.floor(s/86400) + "d";
-  if (s < 86400*30) return Math.floor(s/86400/7) + "w";
-  if (s < 86400*365) return Math.floor(s/86400/30) + "m";
-  return Math.floor(s/86400/365) + "y";
-}
-
 /* ============ 课表 ============ */
 let TIMETABLE = [];
 const TT_ENC = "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";
@@ -703,7 +447,54 @@ function coursesOn(date, week){
   return TIMETABLE.filter(c => c.d === d && c.w.includes(week)).sort((a,b) => a.s - b.s);
 }
 
-/* ============ 时钟 ============ */
+const TT_LSK = "tt.pass";
+async function ttDecrypt(pass){
+  const bin = atob(TT_ENC);
+  const buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: buf.subarray(0, 16), iterations: 120000, hash: "SHA-256" },
+    km, { name: "AES-GCM", length: 256 }, false, ["decrypt"]
+  );
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.subarray(16, 28) }, key, buf.subarray(28));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+const WMO = {
+  0:["晴","sun"],1:["大部晴","suncloud"],2:["多云","suncloud"],3:["阴","cloud"],
+  45:["雾","fog"],48:["冻雾","fog"],
+  51:["小毛雨","rain"],53:["毛雨","rain"],55:["大毛雨","rain"],56:["冻毛雨","rain"],57:["冻毛雨","rain"],
+  61:["小雨","rain"],63:["中雨","rain"],65:["大雨","rain"],66:["冻雨","rain"],67:["冻雨","rain"],
+  71:["小雪","snow"],73:["中雪","snow"],75:["大雪","snow"],77:["雪粒","snow"],
+  80:["阵雨","rain"],81:["强阵雨","rain"],82:["暴阵雨","storm"],85:["阵雪","snow"],86:["强阵雪","snow"],
+  95:["雷阵雨","storm"],96:["雷雨伴冰雹","storm"],99:["强雷雨冰雹","storm"]
+};
+const wmoOf = c => WMO[c] || ["未知","cloud"];
+
+const WX_SVG = {
+  sun: `<circle cx="8" cy="8" r="3.4" fill="#ffc247"/>
+        <g stroke="#ffc247" stroke-width="1.4" stroke-linecap="round">
+        <line x1="8" y1="1.2" x2="8" y2="2.6"/><line x1="8" y1="13.4" x2="8" y2="14.8"/>
+        <line x1="1.2" y1="8" x2="2.6" y2="8"/><line x1="13.4" y1="8" x2="14.8" y2="8"/>
+        <line x1="3.2" y1="3.2" x2="4.2" y2="4.2"/><line x1="11.8" y1="11.8" x2="12.8" y2="12.8"/>
+        <line x1="12.8" y1="3.2" x2="11.8" y2="4.2"/><line x1="4.2" y1="11.8" x2="3.2" y2="12.8"/></g>`,
+  suncloud: `<circle cx="10.6" cy="5.6" r="2.9" fill="#ffc247"/>
+        <path d="M3.4 12.4h8.3a2.5 2.5 0 0 0 .2-5 3.5 3.5 0 0 0-6.7-.9A2.7 2.7 0 0 0 3.4 12.4z" fill="#9fb0c8"/>`,
+  cloud: `<path d="M3.4 12.2h9.2a2.7 2.7 0 0 0 .2-5.4 3.8 3.8 0 0 0-7.3-1A2.9 2.9 0 0 0 3.4 12.2z" fill="#9fb0c8"/>`,
+  rain: `<path d="M3.6 9.6h8.8a2.6 2.6 0 0 0 .2-5.2 3.7 3.7 0 0 0-7.1-1A2.8 2.8 0 0 0 3.6 9.6z" fill="#9fb0c8"/>
+        <g stroke="#5cc8ff" stroke-width="1.5" stroke-linecap="round">
+        <line x1="5.4" y1="11.2" x2="4.4" y2="14"/><line x1="8.4" y1="11.2" x2="7.4" y2="14"/>
+        <line x1="11.4" y1="11.2" x2="10.4" y2="14"/></g>`,
+  snow: `<path d="M3.6 9.6h8.8a2.6 2.6 0 0 0 .2-5.2 3.7 3.7 0 0 0-7.1-1A2.8 2.8 0 0 0 3.6 9.6z" fill="#9fb0c8"/>
+        <g fill="#bfe6ff"><circle cx="5" cy="12.6" r="1.1"/><circle cx="8" cy="13.6" r="1.1"/><circle cx="11" cy="12.6" r="1.1"/></g>`,
+  storm: `<path d="M3.6 9.4h8.8a2.6 2.6 0 0 0 .2-5.2 3.7 3.7 0 0 0-7.1-1A2.8 2.8 0 0 0 3.6 9.4z" fill="#9fb0c8"/>
+        <path d="M8.6 10.4L6.4 14h2.2l-1 2.6" fill="none" stroke="#ffd24a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  fog: `<g stroke="#9fb0c8" stroke-width="1.6" stroke-linecap="round">
+        <line x1="3" y1="5.6" x2="13" y2="5.6"/><line x1="4.4" y1="8.8" x2="12.4" y2="8.8"/>
+        <line x1="2.6" y1="12" x2="11.6" y2="12"/></g>`
+};
+const OVW_IDX = {VILLAGE:0, SHIPWRECK:1, DESERT_TEMPLE:2, BURIED_TREASURE:3, RUINED_PORTAL:4, JUNGLE_TEMPLE:5};
+const NTH_IDX = {TREASURE:6, BRIDGE:7, HOUSING:8, STABLES:9};
 (function ticks(){
   const g = $("ticks");
   for (let i = 0; i < 60; i++){
@@ -721,34 +512,215 @@ function coursesOn(date, week){
     g.appendChild(ln);
   }
 })();
-
-let __lastDay = -1;
-function tickClock(){
-  const n = new Date();
-  const h = n.getHours(), m = n.getMinutes(), s = n.getSeconds();
-  $("hSec").setAttribute("transform", `rotate(${s*6} 100 100)`);
-  $("hMin").setAttribute("transform", `rotate(${m*6 + s*0.1} 100 100)`);
-  $("hHour").setAttribute("transform", `rotate(${(h%12)*30 + m*0.5} 100 100)`);
-
-  $("cHM").textContent = `${pad(h)}:${pad(m)}`;
-  $("cSec").textContent = pad(s);
-  if (n.getDate() !== __lastDay){
-    __lastDay = n.getDate();
-    $("cYear").textContent = `${n.getFullYear()}年`;
-    $("cMD").textContent = `${n.getMonth()+1}月${n.getDate()}日`;
-    $("cSub").textContent = `${WEEK_CN[n.getDay()]} · 第 ${weekOf(n)} 周`;
+// The clock face is a static pixel landscape. Redraw only when the light changes.
+let lastLight = '';
+function sky(now, rise, set){
+  const minute = 60*now.getHours()+now.getMinutes();
+  const light = minute < rise-36 || minute > set+40 ? 'night' :
+    minute < rise+50 ? 'dawn' : minute >= set-55 ? 'sunset' : 'day';
+  if(light===lastLight)return;
+  lastLight=light;
+  const canvas=$('sky'), ctx=canvas.getContext('2d');
+  const night=light==='night', day=light==='day';
+  const [zenith,mid,haze,crest,snow,rock,woods,bank,front,shine,water] = ({
+    night:['#0c1b42','#28518c','#8ea1ee','#4b65a3','#9bbefa','#304c85','#1c3763','#102445','#09182e','#bbddff','#2a5082'],
+    dawn:['#274677','#a379a2','#ffca94','#8a6486','#ffdda9','#594d80','#393967','#232952','#111d39','#ffedb5','#8e638c'],
+    day:['#134280','#418bd1','#b5eaff','#5386b7','#d1f3ff','#2d659c','#174c75','#123752','#082237','#ecfcff','#347db1'],
+    sunset:['#292756','#995782','#ffa570','#96577b','#ffc293','#623f6d','#442f58','#26203e','#151a32','#ffeabd','#8b4b70']
+  })[light];
+  let seed=731;
+  const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h))};
+  const gradient=(y,h,colors)=>{
+    const g=ctx.createLinearGradient(0,y,0,y+h);
+    colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c));
+    rect(0,y,256,h,g);
+  };
+  gradient(0,100,[zenith,mid,haze]);
+  const sx=201,sy=night?39:light==='day'?39:58;
+  const halo=ctx.createRadialGradient(sx,sy,5,sx,sy,51);
+  halo.addColorStop(0,shine+'66');halo.addColorStop(1,shine+'00');
+  rect(0,0,256,100,halo);
+  if(!day){
+    for(let k=0;k<102;k++){
+      const x=rnd()*256,y=rnd()*71;
+      if(x>184&&x<216&&y<54)continue;
+      ctx.globalAlpha=(.17+rnd()*.75)*(night?1:.52);
+      rect(x,y,1,1,shine);
+      if(k%14===0){rect(x-1,y,3,1,shine);rect(x,y-1,1,3,shine)}
+    }
+    if(night)for(let k=0;k<19;k++){
+      ctx.globalAlpha=(19-k)/24;
+      rect(163+k,31-k*.56,2,1,shine);
+    }
+    ctx.globalAlpha=1;
   }
-
-  const mins = nowMin();
-  const pct = Math.min(100, mins/1440*100);
-  $("daybar").style.width = pct.toFixed(2) + "%";
-  const left = 1440 - mins;
-  $("dayLeft").textContent = `今天还剩 ${Math.floor(left/60)} 小时 ${Math.floor(left%60)} 分`;
-  $("dayPct").textContent = `${pct.toFixed(1)}% 已过`;
-
-  tickPlug();
+  const radius=night?9:11;
+  for(let j=-radius;j<=radius;j++){
+    let h=Math.floor(Math.sqrt(radius*radius-j*j));
+    for(let i=-h;i<=h;i++){
+      if(night && (i-4)**2+(j+4)**2 < 8.5**2)continue;
+      rect(sx+i,sy+j,1,1,night?'#ecf9ff':'#fff7cd');
+    }
+  }
+  for(let i=0;i<24;i++){
+    let x=Math.floor(rnd()*270)-12,y=36+Math.floor(rnd()*48);
+    if(Math.abs(x-sx)<20&&Math.abs(y-sy)<14)continue;
+    ctx.globalAlpha=night ? .04+rnd()*.11 : .09+rnd()*.29;
+    let w=Math.round(6+rnd()*23);
+    rect(x,y,w,1,shine);rect(x+4,y-1,w*.54,1,shine);
+    if(i%3===0)rect(x-5,y+2,w*.64,1,shine);
+  }
+  ctx.globalAlpha=1;
+  function ridge(points,color,caps){
+    let section=1,delta=0;
+    for(let x=0;x<256;x++){
+      if(x>points[section][0])section++;
+      const [a,u]=points[section-1], [b,v]=points[section];
+      delta=delta*.76+(rnd()-.5)*2.9;
+      const y=Math.floor(u+(x-a)*(v-u)/(b-a)+delta);
+      rect(x,y,1,104-y,color);
+      if(caps){
+        const cap=(72-y)*.59+Math.sin(.34*x)*1.78+Math.sin(.89*x)*1.19+rnd()*3;
+        if(cap>0)rect(x,y,1,cap,u>v?snow:mid);
+        if(cap>2&&rnd()>.46)rect(x,y+cap+2,1,rnd()*3,rock);
+      }
+    }
+  }
+  ridge([[0,79],[31,67],[49,81],[66,72],[99,85],[123,68],[132,72],[160,48],[182,70],[193,66],[208,76],[227,54],[237,60],[256,38]],crest,true);
+  ridge([[0,75],[40,86],[57,77],[96,93],[120,83],[138,86],[172,66],[201,87],[229,75],[256,64]],rock,false);
+  function tree(x,y,h,c){
+    rect(x,y-h,1,h,c);
+    for(let j=2;j<h-1;j++){
+      if(j%5===0&&j<h-3)continue;
+      const w=Math.floor(j*.17+(j%5)*.32);
+      rect(x-w,y-h+j,2*w+1,1,c);
+    }
+  }
+  for(let x=0;x<256;x++){
+    const y=95-Math.abs(8*Math.sin((x-145)*.038))-Math.max(0,(x-202)*.12);
+    rect(x,y,1,101-y,woods);
+    tree(x,y+1,2+rnd()*5,woods);
+  }
+  gradient(95,49,[water,bank,front]);
+  for(let k=0;k<191;k++){
+    ctx.globalAlpha=rnd()*.44;
+    rect(rnd()*256,95+rnd()*32,rnd()*10,1,k%2?mid:bank);
+  }
+  for(let j=0;j<24;j++){
+    ctx.globalAlpha=.46-j*.017;
+    rect(sx-4+rnd()*6-j*.33,95+j,2+rnd()*(9+j*.5),1,shine);
+  }
+  ctx.globalAlpha=1;
+  for(let x=0;x<256;x++){
+    const y=Math.floor(Math.min(125,87+x*.31,109+Math.sin(x*.11)*2-Math.max(0,x-176)*.19));
+    rect(x,y,1,144-y,bank);
+    if(rnd()>.57&&(x<68||x>215))tree(x,y,5+rnd()*15,bank);
+  }
+  // Small timber cabin and the near bank.
+  const roof=day?'#92c3de':'#709ad1',windowColor=day?'#d4ecff':'#ffcb73';
+  const x=182,y=102;
+  rect(x,y-10,23,10,front);rect(x+12,y-10,11,10,bank);
+  rect(x+17,y-17,2,6,front);
+  for(let j=0;j<8;j++){
+    rect(x+5-j,y-17+j,j*2+13,1,front);
+    rect(x+6+j,y-17+j,12,1,rock);rect(x+5-j,y-17+j,2,1,roof);
+    rect(x+6+j,y-17+j,2,1,roof);
+  }
+  for(let i=0;i<4;i++)rect(x+16-i*2,y-20-i*2,3+i,1,shine+'56');
+  rect(x+5,y-12,2,2,windowColor);
+  rect(x+3,y-7,3,4,windowColor);rect(x+8,y-7,2,7,rock);
+  rect(x+14,y-7,2,3,windowColor);rect(x+18,y-7,2,3,windowColor);
+  rect(x-3,y,29,1,rock);
+  for(let i=0;i<50;i++){
+    const x=Math.floor(rnd()*256);
+    const y=Math.floor(121+Math.sin(x*.085)*5);
+    rect(x,y,10,40,front);
+    if(x<40||x>213||x>137&&x<173)tree(x,y,10+rnd()*31,front);
+  }
+  for(let x=0;x<256;x++)rect(x,127+Math.sin(x*.1)*4,1,23,front);
+  tree(245,115,64,front);tree(233,118,43,front);tree(11,113,40,front);
 }
 
+
+
+// Keep background work independent of refresh rate. Avoid large redraws on each tick.
+const put=(id,v)=>{const el=$(id);if(el.textContent!==String(v))el.textContent=String(v)};
+const isoDate=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const clockTime=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+const hide=(id,hidden)=>$(id).hidden=hidden;
+const CX={idx:0};
+let minuteKey='',hourKey='',analog=store.get('analog',false);
+let weather=null, mcsr=null, sunTimes=[390,1110], forecastPage=0;
+let currentDay='', courseKey='', plugError=false;
+function elapsedLabel(ts){
+  const seconds=Math.max(0,Date.now()/1000-ts);
+  if(seconds<60)return '刚刚';
+  if(seconds<3600)return Math.floor(seconds/60)+' 分前';
+  if(seconds<86400)return Math.floor(seconds/3600)+' 小时前';
+  if(seconds<2592000)return Math.floor(seconds/86400)+' 天前';
+  return Math.floor(seconds/2592000)+' 月前';
+}
+function clockTick(){
+  const n=new Date(), h=n.getHours(),m=n.getMinutes(),s=n.getSeconds();
+  if(CX.idx){tickPlug()}
+  else {
+    put('cSec',pad(s));
+    if(analog)$('hSec').setAttribute('transform',`rotate(${s*6} 100 100)`);
+  }
+  const min=Math.floor(n.getTime()/60000);
+  if(min===minuteKey)return;
+  minuteKey=min;
+  put('cHM',clockTime(n));
+  if(analog){
+    $('hMin').setAttribute('transform',`rotate(${m*6} 100 100)`);
+    $('hHour').setAttribute('transform',`rotate(${(h%12)*30+m/2} 100 100)`);
+  }
+  const today=isoDate(n);
+  if(today!==currentDay){
+    currentDay=today;
+    put('cDate',`${n.getMonth()+1}月${n.getDate()}日　${WEEK_CN[n.getDay()]}`);
+    put('cWeek',`第 ${weekOf(n)} 周`);
+    put('scMonth',`${n.getFullYear()} 年 ${n.getMonth()+1} 月`);
+    const mon=n.getDate()-(n.getDay()+6)%7;
+    $('weekStrip').innerHTML=[...'一二三四五六日'].map((w,i)=>{
+      const d=new Date(n.getFullYear(),n.getMonth(),mon+i);
+      return `<span class="${isoDate(d)===today?'today':''}">${w}<b>${d.getDate()}</b></span>`;
+    }).join('');
+  }
+  const elapsed=h*60+m,left=1440-elapsed,pct=elapsed/14.4;
+  $('daybar').style.width=pct.toFixed(2)+'%';
+  put('dayLeft',`今天还剩 ${Math.floor(left/60)} 小时 ${pad(left%60)} 分`);
+  put('dayPct',pct.toFixed(1)+'%');
+  if(hourKey!==today+h||sunTimes.includes(elapsed)){hourKey=today+h;if(weather)paintWeather()}
+  sky(n,...sunTimes);
+  renderSchedule();
+  document.querySelectorAll('[data-ts]').forEach(el=>{
+    const t=elapsedLabel(Number(el.dataset.ts));
+    if(el.textContent!==t)el.textContent=t;
+  });
+}
+function showClock(){
+  $('cxClockPane').classList.toggle('analog',analog);
+  minuteKey='';clockTick();
+}
+$('time').onclick=()=>{analog=!analog;store.set('analog',analog);showClock()};
+function swipe(el,dir,fn){
+  let start;
+  el.addEventListener('pointerdown',e=>{if(e.isPrimary!==false)start=[e.clientX,e.clientY,Date.now()]});
+  el.addEventListener('pointercancel',()=>{start=null});
+  el.addEventListener('pointerup',e=>{
+    if(!start)return;
+    const dx=Math.abs(e.clientX-start[0]),dy=Math.abs(e.clientY-start[1]),age=Date.now()-start[2];
+    start=null;
+    if(age>1000 || Math.max(dx,dy)<40 || (dir==='y'&&dy<dx*1.2) || (dir==='x'&&dx<dy*1.2))return;
+    const cancel=ev=>{ev.preventDefault();ev.stopImmediatePropagation()};
+    el.addEventListener('click',cancel,true);
+    setTimeout(()=>el.removeEventListener('click',cancel,true),340);
+    fn();
+  });
+}
+// Charging ports. No polling or DOM writes on the clock face.
 /* ============ 充电桩（与时钟左右堆叠） ============ */
 let __plug = null;
 
@@ -765,11 +737,11 @@ function plugShell(){
   const ds = (__plug && __plug.devices) || [];
   let html = "";
   ds.forEach((d, di) => {
-    const tag = d.tag || d.name.replace(/^荟园\d+栋/, "").replace(/号$/, "");
+    const tag = esc(d.tag) || d.name.replace(/^荟园\d+栋/, "").replace(/号$/, "");
     d.ports.forEach(p => {
-      html += `<div class="pg-card" data-di="${di}" data-pn="${p.n}">`
+      html += `<div class="pg-card" data-di="${di}" data-pn="${esc(p.n)}">`
         + `<div class="pg-card-id">${tag}</div>`
-        + `<div class="pg-card-n">${p.n}</div>`
+        + `<div class="pg-card-n">${esc(p.n)}</div>`
         + `<div class="pg-card-val">--</div>`
         + `<div class="pg-card-lab">·</div></div>`;
     });
@@ -803,7 +775,7 @@ function applyPlugOrder(){
 }
 
 function tickPlug(){
-  if (!__plug || !__plug.devices || !__plug.devices.length) return;
+  if (!CX.idx || !__plug || !__plug.devices || !__plug.devices.length) return;
   const box = $("pgDevs");
   if (!box) return;
   const now = Date.now() / 1000;
@@ -843,7 +815,7 @@ function tickPlug(){
       const span = p.d - p.t;
       setP(span > 0 ? (now - p.t) / span * 100 : 0);
       if (!nextD || p.d < nextD){
-        nextD = p.d; nextP = d.tag + " " + p.n;
+        nextD = p.d; nextP = esc(d.tag + " " + p.n);
       }
     }
   }
@@ -864,836 +836,412 @@ function tickPlug(){
   }
 
   const at = (__plug.devices[0] || {}).at;
-  if (at){
+  if (at && !plugError){
     const age = Math.max(0, Math.round(now - at));
     $("pgSub").textContent = age < 90 ? `${age}s 前采集` : `${Math.round(age/60)}min 前采集`;
   }
 }
 
 async function loadPlug(){
-  if (!CFG.plugUrl) return;
+  if(!CFG.plugUrl)return;
   try{
-    const r = await fetch(CFG.plugUrl, {cache:"no-store", signal:AbortSignal.timeout(8000)});
-    if (!r.ok) throw new Error("http " + r.status);
-    const d = await r.json();
-    if (!d || !Array.isArray(d.devices) || !d.devices.length) throw new Error("bad payload");
-    // 固定设备顺序，并生成短标签（东1 / 东2）
-    d.devices.sort((a, b) => a.name.localeCompare(b.name, "zh"));
-    d.devices.forEach(x => { x.tag = x.name.replace(/^荟园\d+栋/, "").replace(/号$/, ""); });
-    const rebuild = !__plug || __plug.devices.length !== d.devices.length
-      || __plug.devices.some((x, i) => x.name !== d.devices[i].name);
-    __plug = d;
-    if (rebuild) plugShell();
-    else applyPlugOrder();
+    const d=await getJSON(CFG.plugUrl,8000);
+    if(!Array.isArray(d.devices)||!d.devices.length)throw Error('devices');
+    d.devices.sort((a,b)=>a.name.localeCompare(b.name,'zh'));
+    for(const x of d.devices){
+      x.tag=x.name.replace(/^荟园\d+栋/,'').replace(/号$/,'');
+      if(!Array.isArray(x.ports))throw Error('ports');
+    }
+    const signature=obj=>obj.devices.map(x=>x.name+':'+x.ports.map(p=>p.n).join(',')).join('/');
+    const rebuild=!__plug||signature(__plug)!==signature(d);
+    __plug=d;plugError=false;
+    if(rebuild)plugShell();else applyPlugOrder();
+    if(!d.devices[0].at)put('pgSub','更新于 '+clockTime(new Date()));
     tickPlug();
   }catch(e){
-    const s = $("pgSub");
-    if (s) s.textContent = "中转不可用";
+    plugError=true;
+    put('pgSub',__plug?'连接中断，显示上次采集结果':'暂未连接，正在重试');
+    throw e;
   }
 }
-
-const CX = { idx: 0 };
-function cxGo(i, dir){
-  // dir = 1：手指上滑，当前页往上走、新页从下面来
-  // dir = -1：手指下滑，当前页往下走、新页从上面来
-  if (dir === undefined) dir = 1;
-  CX.idx = i;
-  const a = $("cxClockPane"), b = $("cxPlugPane");
-  if (!a || !b) return;
-  const list = [a, b];
-  const next = list[i], cur = list[1 - i];
-
-  // 先把目标无过渡地摆到进入侧，避免从对侧横穿整个卡片
-  next.classList.remove("on");
-  next.style.transition = "none";
-  next.classList.remove("up", "down");
-  next.classList.add(dir > 0 ? "down" : "up");
-  void next.offsetWidth;
-  next.style.transition = "";
-
-  requestAnimationFrame(() => {
-    cur.classList.remove("on");
-    cur.classList.add(dir > 0 ? "up" : "down");
-    next.classList.remove("up", "down");
-    next.classList.add("on");
-  });
-
-  if (i === 1) loadPlug();
+function cxGo(i){
+  CX.idx=i;
+  hide('cxClockPane',!!i);hide('cxPlugPane',!i);
+  if(i){tickPlug();refresh(ports,true)}
+  else{clearTimeout(ports.timer);showClock()}
 }
-(function cxSwipe(){
-  const el = $("cxStack");
-  if (!el) return;
-  let x0 = 0, y0 = 0, t0 = 0, down = false;
-  el.addEventListener("pointerdown", e => {
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-    down = true; x0 = e.clientX; y0 = e.clientY; t0 = performance.now();
-  });
-  el.addEventListener("pointerup", e => {
-    if (!down) return;
-    down = false;
-    if (performance.now() - t0 > 1000) return;
-    const dx = e.clientX - x0, dy = e.clientY - y0;
-    // 上下滑切页，横向留给充电桩列表自己滚
-    if (Math.abs(dy) < 45 || Math.abs(dy) < Math.abs(dx) * 1.2) return;
-    cxGo(CX.idx === 0 ? 1 : 0, dy < 0 ? 1 : -1);
-  });
-  el.addEventListener("pointercancel", () => { down = false; });
-})();
+$('toPlug').onclick=()=>cxGo(1);
+$('toTime').onclick=()=>cxGo(0);
+swipe($('cxStack'),'y',()=>cxGo(1-CX.idx));
 
-/* ============ 课表 ============ */
-function courseHTML(c, live, idx){
-  const st = periodTime(c.s), et = periodTime(c.e);
-  const span = c.e > c.s ? `${c.s}-${c.e}` : `${c.s}`;
-  return `<div class="sc-item${live ? " live" : ""}" style="animation-delay:${idx*55}ms">
-    <span class="sc-name">${c.n}${c.t && c.t !== "讲课" ? `<span class="tag">${c.t}</span>` : ""}</span>
-    <span class="sc-where"><b>${c.p}</b><em class="sc-time">${st.a}–${et.b}</em></span>
-  </div>`;
-}
+// Timetable. Keep the original encrypted payload and local unlock method.
 function renderSchedule(){
-  if (!TIMETABLE || !TIMETABLE.length) return;
-  const now = new Date(), w = weekOf(now), mins = nowMin();
-  const today = coursesOn(now, w);
-  const remain = today.filter(c => periodTime(c.e).end > mins);
-  $("todayTitle").textContent = `今天 · ${WEEK_SHORT[now.getDay()]}`;
-  $("todaySub").textContent = today.length ? `第 ${w} 周 · 剩 ${remain.length}/${today.length} 节` : `第 ${w} 周 · 无课`;
-  $("todayList").innerHTML = remain.length
-    ? remain.map((c,i) => courseHTML(c, periodTime(c.s).start <= mins, i)).join("")
-    : `<div class="sc-empty">${today.length ? "今天的课都上完了" : "今天没有课"}</div>`;
-
-  const tmr = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1);
-  const list = coursesOn(tmr, weekOf(tmr));
-  $("tmrTitle").textContent = `明天 · ${WEEK_SHORT[tmr.getDay()]}`;
-  $("tmrSub").textContent = list.length ? `${list.length} 节课` : "没有课";
-  $("tmrList").innerHTML = list.length
-    ? list.map((c,i) => courseHTML(c, false, i)).join("")
-    : `<div class="sc-empty">明天没有课</div>`;
-
-  // 条目多时收紧排版，保证不裁切
-  $("schedCard").classList.toggle("dense", remain.length + list.length > 5);
-
+  if(!$('scLock').hidden)return;
+  const n=new Date(), mins=nowMin(), tomorrow=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);
+  let count=0;
+  const markup=[n,tomorrow].map((d,i)=>{
+    const all=coursesOn(d,weekOf(d)),list=all.filter(c=>i||periodTime(c.e).end>mins);
+    const label=i?'明天':'今天';
+    count+=list.length;
+    const sub=list.length?(i?list.length+' 门':'剩 '+list.length+' / '+all.length+' 门'):'';
+    return `<div class="course-day">${label} · ${WEEK_SHORT[d.getDay()]} <span>${sub}</span></div>`+
+      (list.length?list.map(c=>{
+        const st=periodTime(c.s),et=periodTime(c.e);
+        const tag=c.t&&c.t!=='理论'?`<em>${esc(c.t)}</em>`:'';
+        return `<div class="course${!i&&st.start<=mins?' live':''}"><b>${esc(c.n)}${tag}</b><span>${esc(c.p||'')}</span><time>${st.a}–${et.b}</time></div>`;
+      }).join(''):`<div class="no-course">${all.length?'今天的课都结束了':label+'没有课'}</div>`);
+  }).join('');
+  if(markup===courseKey)return;
+  courseKey=markup;
+  $('courses').classList.toggle('dense',count>4);
+  $('courses').innerHTML=markup;
+  $('courses').scrollTop=0;
 }
-
-/* ============ 课表解锁（AES-GCM） ============ */
-const TT_LSK = "tt.pass";
-async function ttDecrypt(pass){
-  const bin = atob(TT_ENC);
-  const buf = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
-  const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
-  const key = await crypto.subtle.deriveKey(
-    { name: "PBKDF2", salt: buf.subarray(0, 16), iterations: 120000, hash: "SHA-256" },
-    km, { name: "AES-GCM", length: 256 }, false, ["decrypt"]
-  );
-  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.subarray(16, 28) }, key, buf.subarray(28));
-  return JSON.parse(new TextDecoder().decode(pt));
-}
-async function ttTry(pass, silent){
-  const msg = $("ttMsg");
+let unlocking=false;
+async function unlock(pass,silent){
+  if(unlocking||!pass)return;
+  unlocking=true;
   try{
-    TIMETABLE = await ttDecrypt(pass);
-    localStorage.setItem(TT_LSK, pass);
-    $("scLock").classList.add("hide");
-    if (msg){ msg.textContent = ""; msg.classList.remove("err"); }
+    const data=await ttDecrypt(pass);
+    if(!Array.isArray(data))throw Error();
+    TIMETABLE=data;
+    try{localStorage.setItem(TT_LSK,pass)}catch(e){}
+    $('ttPass').value='';$('ttPass').blur();
+    hide('scLock',true);hide('courses',false);hide('relock',false);
     renderSchedule();
-    return true;
   }catch(e){
-    if (!silent && msg){
-      msg.textContent = "口令不对";
-      msg.classList.add("err");
-      $("ttPass").value = "";
-      $("ttPass").focus();
-    }
-    return false;
-  }
+    if(silent)return;
+    $('ttPass').placeholder=window.isSecureContext?'口令不正确，请重试':'请在 HTTPS 页面解锁';
+    $('ttForm').classList.add('error');$('ttPass').value='';
+  }finally{unlocking=false}
 }
-(function ttBoot(){
-  const inp = $("ttPass");
-  if (!inp) return;
-  if (typeof TT_ENC === "undefined"){
-    $("scLock").classList.add("hide");
-    return;
-  }
-  const saved = localStorage.getItem(TT_LSK);
-  if (saved){
-    ttTry(saved, true).then(ok => {
-      if (!ok){ localStorage.removeItem(TT_LSK); setTimeout(() => inp.focus(), 500); }
-    });
-  } else {
-    setTimeout(() => inp.focus(), 700);
-  }
-  inp.addEventListener("keydown", e => {
-    if (e.key === "Enter"){
-      const v = inp.value.trim();
-      if (v) ttTry(v, false);
-    }
-  });
-  inp.addEventListener("input", () => {
-    const m = $("ttMsg");
-    if (m){ m.textContent = ""; m.classList.remove("err"); }
-  });
-})();
-
-/* ============ 天气 ============ */
-const WMO = {
-  0:["晴","sun"],1:["大部晴","suncloud"],2:["多云","suncloud"],3:["阴","cloud"],
-  45:["雾","fog"],48:["冻雾","fog"],
-  51:["小毛雨","rain"],53:["毛雨","rain"],55:["大毛雨","rain"],56:["冻毛雨","rain"],57:["冻毛雨","rain"],
-  61:["小雨","rain"],63:["中雨","rain"],65:["大雨","rain"],66:["冻雨","rain"],67:["冻雨","rain"],
-  71:["小雪","snow"],73:["中雪","snow"],75:["大雪","snow"],77:["雪粒","snow"],
-  80:["阵雨","rain"],81:["强阵雨","rain"],82:["暴阵雨","storm"],85:["阵雪","snow"],86:["强阵雪","snow"],
-  95:["雷阵雨","storm"],96:["雷雨伴冰雹","storm"],99:["强雷雨冰雹","storm"]
+$('ttForm').onsubmit=e=>{e.preventDefault();unlock($('ttPass').value.trim(),false)};
+$('ttPass').oninput=()=>{$('ttForm').classList.remove('error');$('ttPass').placeholder='输入口令解锁课表'};
+$('relock').onclick=()=>{
+  try{localStorage.removeItem(TT_LSK)}catch(e){}
+  TIMETABLE=[];courseKey='';$('courses').textContent='';
+  hide('scLock',false);hide('courses',true);hide('relock',true);
 };
-const wmoOf = c => WMO[c] || ["未知","cloud"];
 
-const WX_SVG = {
-  sun: `<circle cx="8" cy="8" r="3.4" fill="#ffc247"/>
-        <g stroke="#ffc247" stroke-width="1.4" stroke-linecap="round">
-        <line x1="8" y1="1.2" x2="8" y2="2.6"/><line x1="8" y1="13.4" x2="8" y2="14.8"/>
-        <line x1="1.2" y1="8" x2="2.6" y2="8"/><line x1="13.4" y1="8" x2="14.8" y2="8"/>
-        <line x1="3.2" y1="3.2" x2="4.2" y2="4.2"/><line x1="11.8" y1="11.8" x2="12.8" y2="12.8"/>
-        <line x1="12.8" y1="3.2" x2="11.8" y2="4.2"/><line x1="4.2" y1="11.8" x2="3.2" y2="12.8"/></g>`,
-  suncloud: `<circle cx="10.6" cy="5.6" r="2.9" fill="#ffc247"/>
-        <path d="M3.4 12.4h8.3a2.5 2.5 0 0 0 .2-5 3.5 3.5 0 0 0-6.7-.9A2.7 2.7 0 0 0 3.4 12.4z" fill="#9fb0c8"/>`,
-  cloud: `<path d="M3.4 12.2h9.2a2.7 2.7 0 0 0 .2-5.4 3.8 3.8 0 0 0-7.3-1A2.9 2.9 0 0 0 3.4 12.2z" fill="#9fb0c8"/>`,
-  rain: `<path d="M3.6 9.6h8.8a2.6 2.6 0 0 0 .2-5.2 3.7 3.7 0 0 0-7.1-1A2.8 2.8 0 0 0 3.6 9.6z" fill="#9fb0c8"/>
-        <g stroke="#5cc8ff" stroke-width="1.5" stroke-linecap="round">
-        <line x1="5.4" y1="11.2" x2="4.4" y2="14"/><line x1="8.4" y1="11.2" x2="7.4" y2="14"/>
-        <line x1="11.4" y1="11.2" x2="10.4" y2="14"/></g>`,
-  snow: `<path d="M3.6 9.6h8.8a2.6 2.6 0 0 0 .2-5.2 3.7 3.7 0 0 0-7.1-1A2.8 2.8 0 0 0 3.6 9.6z" fill="#9fb0c8"/>
-        <g fill="#bfe6ff"><circle cx="5" cy="12.6" r="1.1"/><circle cx="8" cy="13.6" r="1.1"/><circle cx="11" cy="12.6" r="1.1"/></g>`,
-  storm: `<path d="M3.6 9.4h8.8a2.6 2.6 0 0 0 .2-5.2 3.7 3.7 0 0 0-7.1-1A2.8 2.8 0 0 0 3.6 9.4z" fill="#9fb0c8"/>
-        <path d="M8.6 10.4L6.4 14h2.2l-1 2.6" fill="none" stroke="#ffd24a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
-  fog: `<g stroke="#9fb0c8" stroke-width="1.6" stroke-linecap="round">
-        <line x1="3" y1="5.6" x2="13" y2="5.6"/><line x1="4.4" y1="8.8" x2="12.4" y2="8.8"/>
-        <line x1="2.6" y1="12" x2="11.6" y2="12"/></g>`
-};
-let __wx = null;
-
-let __wInflight = false, __wLast = 0;
+// Weather. Use sunrise and sunset for the hourly icons across midnight.
+WX_SVG.moon='<path fill="#b3d7ff" d="M10.8 1.25a6.94 6.94 0 1 0 3.96 9.2A6.3 6.3 0 0 1 10.8 1.25Z"/><path fill="#e0efff" d="m5.1 2 .55 1.55L7.2 4.1l-1.55.54L5.1 6.2l-.56-1.56L3 4.1l1.54-.55zM2.9 6.2l.4 1 1 .44-1 .4-.4 1-.42-1-1-.4 1-.44z"/>';
+WX_SVG.mooncloud='<path d="M9.7 1a4.8 4.8 0 1 0 5 5.8A5.3 5.3 0 0 1 9.7 1Z" fill="#c6e4ff"/><g transform="translate(0 3) scale(.86)">'+WX_SVG.cloud+'</g>';
+function wxIcon(code,day){
+  let kind=wmoOf(code)[1];
+  if(!day)kind=kind==='sun'?'moon':kind==='suncloud'?'mooncloud':kind;
+  return `<svg viewBox="0 0 16 16" aria-hidden="true">${WX_SVG[kind]}</svg>`;
+}
+const degree=v=>Number.isFinite(v)?Math.round(v)+'°':'--°';
+const getMinutes=s=>Number(s.slice(11,13))*60+Number(s.slice(14,16));
+let weatherStale=false;
+function paintWeather(){
+  if(!weather)return;
+  const {current:c,hourly:h,daily:d}=weather.data;
+  const n=new Date(), date=isoDate(n),key=date+'T'+pad(n.getHours())+':00';
+  const k=d.time.indexOf(date);
+  const rise=d.sunrise[k],set=d.sunset[k];
+  sunTimes=rise&&set?[getMinutes(rise),getMinutes(set)]:[390,1110];
+  sky(n,...sunTimes);
+  const night=n.getHours()*60+n.getMinutes()<sunTimes[0]||n.getHours()*60+n.getMinutes()>=sunTimes[1];
+  put('wTemp',degree(c.temperature_2m));
+  put('wDesc',wmoOf(c.weather_code)[0]+(weatherStale?' · 缓存':''));
+  $('wBig').innerHTML=wxIcon(c.weather_code,!night);
+  put('wFeel',degree(c.apparent_temperature));
+  put('wWind',c.wind_speed_10m==null?'—':Math.round(c.wind_speed_10m)+' km/h');
+  put('wHum',c.relative_humidity_2m==null?'—':Math.round(c.relative_humidity_2m)+'%');
+  put('wRange',degree(d.temperature_2m_max[k])+' / '+degree(d.temperature_2m_min[k]));
+  put('wRise',rise?rise.slice(11,16):'--:--');
+  put('wSet',set?set.slice(11,16):'--:--');
+  const start=h.time.findIndex(x=>x>key);
+  put('wPop',h.precipitation_probability[start]==null?'—':h.precipitation_probability[start]+'%');
+  if(start<0||start+5>=h.time.length){
+    $('hours').innerHTML='<span class="empty" style="grid-column:1/-1">暂无逐小时预报</span>';
+    $('spark').innerHTML='';hide('wxPages',true);return;
+  }
+  const canPage=start+11<h.time.length;
+  if(!canPage)forecastPage=0;
+  hide('wxPages',!canPage);
+  $('wxPages').classList.toggle('next',!!forecastPage);
+  const first=start+6*forecastPage;
+  const ts=h.temperature_2m.slice(first,first+6);
+  const lo=Math.min(...ts),hi=Math.max(...ts);
+  const y=v=>15-((v-(hi+lo)*.5)*18/Math.max(hi-lo,2));
+  const pts=ts.map((t,i)=>[50+100*i,+y(t).toFixed(1)]);
+  $('hours').innerHTML=ts.map((v,i)=>{
+    const ix=first+i,t=h.time[ix],idx=d.time.indexOf(t.slice(0,10));
+    const day=idx<0?getMinutes(t)>=390&&getMinutes(t)<1110:t>=d.sunrise[idx]&&t<d.sunset[idx];
+    return `<span class="hour">${t.slice(11,16)}${wxIcon(h.weather_code[ix],day)}<b>${degree(v)}</b></span>`;
+  }).join('');
+  $('spark').innerHTML=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#7bcaff" stroke-width="2.5"/>`+
+    pts.map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4.5" ry="4" stroke="#86cdff" stroke-width="2.4" fill="#14283d"/>`).join('');
+}
+const flipWeather=()=>{forecastPage=1-forecastPage;paintWeather()};
+$('forecast').onclick=$('wxPages').onclick=flipWeather;
+swipe($('forecast'),'x',flipWeather);
 async function loadWeather(){
-  if (__wInflight || Date.now() - __wLast < 60000) return;
-  __wInflight = true;
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${CFG.lat}&longitude=${CFG.lng}`
-    + `&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m`
-    + `&hourly=temperature_2m,precipitation_probability,weather_code`
-    + `&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min`
-    + `&timezone=Asia%2FShanghai&forecast_days=2`;
-  let d;
+  const url=`https://api.open-meteo.com/v1/forecast?latitude=${CFG.lat}&longitude=${CFG.lng}`
+    +'&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m'
+    +'&hourly=temperature_2m,precipitation_probability,weather_code'
+    +'&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=2';
   try{
-    const r = await fetch(url, {cache:"no-store", signal: AbortSignal.timeout(10000)});
-    if (!r.ok) throw new Error("http " + r.status);
-    d = await r.json();
-    if (!d.current || !d.hourly || !d.hourly.time) throw new Error("bad payload");
-    store.set("weather", {t:Date.now(), data:d});
-    __wLast = Date.now();
+    const data=await getJSON(url);
+    if(!data.current||!data.hourly.time.length||!data.daily.time.length)throw Error();
+    weather={t:Date.now(),data};weatherStale=false;
+    store.set('weather',weather);
+    paintWeather();
   }catch(e){
-    const c = store.get("weather", null);
-    if (!c) return;
-    d = c.data;
-  }finally{ __wInflight = false; }
-  __wx = d;
-  paintWeather(d);
-}
-
-function paintWeather(d){
-  if (!d || !d.current) return;
-  const cur = d.current;
-  const [desc, icon] = wmoOf(cur.weather_code);
-  $("wTemp").textContent = Math.round(cur.temperature_2m) + "°";
-  $("wDesc").textContent = desc;
-  $("wBig").innerHTML = `<svg viewBox="0 0 16 16">${WX_SVG[icon] || WX_SVG.cloud}</svg>`;
-  $("wFeel").textContent = Math.round(cur.apparent_temperature) + "°";
-  $("wHum").textContent = Math.round(cur.relative_humidity_2m) + "%";
-  $("wWind").textContent = Math.round(cur.wind_speed_10m) + " km/h";
-
-  const h = d.hourly;
-  if (!h.precipitation_probability) h.precipitation_probability = [];
-  if (!h.weather_code) h.weather_code = [];
-  const nowH = new Date();
-  const key = `${nowH.getFullYear()}-${pad(nowH.getMonth()+1)}-${pad(nowH.getDate())}T${pad(nowH.getHours())}:00`;
-  let st = h.time.findIndex(x => x >= key);
-  if (st < 0) st = 0;
-  const idx = [];
-  for (let i = 1; i <= 12; i++) if (st+i < h.time.length) idx.push(st+i);
-
-  $("wPop").textContent = (h.precipitation_probability[idx[0]] ?? 0) + "%";
-
-  const dd = d.daily || {};
-  if (dd.sunrise && dd.sunrise[0]) $("wRise").textContent = dd.sunrise[0].slice(11,16);
-  if (dd.sunset && dd.sunset[0]) $("wSet").textContent = dd.sunset[0].slice(11,16);
-  if (dd.temperature_2m_max) $("wRange").textContent = `${Math.round(dd.temperature_2m_max[0])}° / ${Math.round(dd.temperature_2m_min[0])}°`;
-
-  drawWeather(h, idx);
-}
-
-function drawWeather(h, idx){
-  if (!idx.length) return;
-  const wrap = document.querySelector(".w-chart");
-  const cw = Math.max(240, wrap.clientWidth || 240);
-  const H = Math.max(90, wrap.clientHeight || 120);
-  // 12 小时数据画成约 2.1 倍宽，首屏正好看 6 个小时，其余横滑
-  // 12 小时数据按"一屏正好 5 个整点"排布，其余横滑
-  // 44 = 左右各 22 的内边距；-88 让第 5 个整点落在可视区右侧 26px 处，
-  // 否则它正好压在容器边缘，时间和图标会被切掉一半
-  const W = Math.max(cw + 60, Math.round(cw * 11 / 4 - 88));
-  const svg = $("wSvg");
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  svg.style.width = W + "px";
-  svg.style.height = H + "px";
-
-  const XL = 22, XR = 22, PT = 50, PB = 26;
-  const plotW = W - XL - XR, plotH = H - PT - PB;
-  const vals = idx.map(i => h.temperature_2m[i]);
-  let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
-  const padV = Math.max(1.5, (hi-lo)*0.75);
-  lo -= padV; hi += padV;
-
-  const nx = i => XL + (idx.length <= 1 ? plotW/2 : (i/(idx.length-1)) * plotW);
-  const ny = v => PT + (1 - (v-lo)/(hi-lo)) * plotH;
-
-  const grid = $("wGrid");
-  grid.textContent = "";
-  for (let i = 0; i <= 2; i++){
-    const y = PT + (plotH*i)/2;
-    const ln = document.createElementNS(NS, "line");
-    ln.setAttribute("x1", XL); ln.setAttribute("x2", W-XR);
-    ln.setAttribute("y1", y); ln.setAttribute("y2", y);
-    ln.setAttribute("stroke", "rgba(255,255,255,.06)");
-    ln.setAttribute("stroke-dasharray", "2 6");
-    grid.appendChild(ln);
+    weatherStale=true;
+    if(weather)paintWeather();else put('wDesc','暂时离线');
+    throw e;
   }
-
-  const pts = idx.map((i,k) => [nx(k), ny(h.temperature_2m[i])]);
-  let d = "";
-  pts.forEach((p,k) => { d += (k ? " L " : "M ") + p[0].toFixed(1) + " " + p[1].toFixed(1); });
-  $("wLine").setAttribute("d", d);
-  $("wArea").setAttribute("d", d + ` L ${pts[pts.length-1][0].toFixed(1)} ${H-PB} L ${pts[0][0].toFixed(1)} ${H-PB} Z`);
-
-  const nodes = $("wNodes");
-  nodes.textContent = "";
-  idx.forEach((i,k) => {
-    const x = nx(k), y = ny(h.temperature_2m[i]);
-    const dot = document.createElementNS(NS, "circle");
-    dot.setAttribute("cx", x); dot.setAttribute("cy", y); dot.setAttribute("r", 3.2);
-    dot.setAttribute("fill", "#0e1219"); dot.setAttribute("stroke", "#5cc8ff"); dot.setAttribute("stroke-width", "1.9");
-    nodes.appendChild(dot);
-
-    const [, kind] = wmoOf(h.weather_code[i]);
-    const ig = document.createElementNS(NS, "g");
-    ig.setAttribute("transform", `translate(${(x-9).toFixed(1)},${(y-34).toFixed(1)}) scale(1.14)`);
-    ig.innerHTML = WX_SVG[kind] || WX_SVG.cloud;
-    nodes.appendChild(ig);
-
-    const tt = document.createElementNS(NS, "text");
-    tt.setAttribute("x", x); tt.setAttribute("y", y - 37);
-    tt.setAttribute("text-anchor", "middle"); tt.setAttribute("font-size", "11");
-    tt.setAttribute("fill", "rgba(178,188,208,.78)");
-    tt.textContent = h.time[i].slice(11,16);
-    nodes.appendChild(tt);
-
-    const tv = document.createElementNS(NS, "text");
-    tv.setAttribute("x", x); tv.setAttribute("y", y + 18);
-    tv.setAttribute("text-anchor", "middle"); tv.setAttribute("font-size", "12");
-    tv.setAttribute("font-weight", "700"); tv.setAttribute("fill", "#dbe3f0");
-    tv.textContent = Math.round(h.temperature_2m[i]) + "°";
-    nodes.appendChild(tv);
-  });
 }
 
-/* ============ MCSR ============ */
-function statLine(s){
-  if (!s) return "—";
-  const g = (o,k) => (o && o[k]) || 0;
-  const w = g(s.wins,"ranked"), l = g(s.loses,"ranked");
-  const played = g(s.playedMatches,"ranked"), ff = g(s.forfeits,"ranked");
-  const comp = g(s.completions,"ranked"), compTime = g(s.completionTime,"ranked");
-  const pb = g(s.bestTime,"ranked"), streak = g(s.highestWinStreak,"ranked");
-  const wr = (w+l) > 0 ? Math.round(w/(w+l)*100) : 0;
-  const avg = comp > 0 ? Math.round(compTime/comp) : 0;
-  const fr = played > 0 ? Math.round(ff/played*100) : 0;
-  // 每块内部两格：左格「数字在左、标签贴中线」，右格「标签贴中线、数字在右」，
-  // SEASON 与 TOTAL 用完全相同的排法，不再镜像
-  const L = (num, label) => `<span class="v"><b>${num}</b><i>${label}</i></span>`;
-  const R = (num, label) => `<span class="v"><i>${label}</i><b>${num}</b></span>`;
-  return L(`${wr}%`, "wr") + R(`${fr}%`, "ffr")
-       + L(ms2mmss(pb), "pb") + R(`${streak}`, "bws")
-       + L(ms2mmss(avg), "avg") + `<span class="v"></span>`;
+// The two views share a single immutable snapshot of the last ranked games.
+const signed=n=>n==null?'—':(n>0?'+':'')+n;
+const tone=n=>n>0?'win':n<0?'loss':'draw';
+const ageLabel=ts=>`<time data-ts="${Number(ts)}">${elapsedLabel(ts)}</time>`;
+function statLine(s,label){
+  const g=o=>o&&o.ranked||0;
+  const w=g(s.wins),l=g(s.loses),played=g(s.playedMatches),completed=g(s.completions);
+  const fields=[label,w+l?Math.round(w*100/(w+l))+'%':'—',ms2mmss(g(s.bestTime)),
+    completed?ms2mmss(Math.round(g(s.completionTime)/completed)):'—',
+    g(s.highestWinStreak),played?Math.round(g(s.forfeits)*100/played)+'%':'—'];
+  return fields.map(v=>`<span role="cell">${esc(v)}</span>`).join('');
 }
-function applyTier(elo){
-  const {tier, label} = tierOf(elo);
-  document.documentElement.style.setProperty("--tier", tier.color);
-  document.documentElement.style.setProperty("--tier-soft", hexA(tier.color,.14));
-  $("mcTier").textContent = label;
-  $("mcBadge").style.color = tier.color;
-  return tier;
-}
-function countUp(el, to, dur = 1100, suffix = ""){
-  const t0 = performance.now();
-  const step = t => {
-    const p = Math.min(1, (t-t0)/dur);
-    el.textContent = Math.round(to * (1 - Math.pow(1-p,4))) + suffix;
-    if (p < 1) requestAnimationFrame(step);
+function prepareMatch(m){
+  const opp=(m.players||[]).find(p=>p.uuid!==CFG.uuid);
+  const res=m.result||{}, seed=m.seed||{};
+  const change=(m.changes||[]).find(x=>x.uuid===CFG.uuid)||{};
+  const mapIcon=(dict,key)=>Number.isInteger(dict[key])?`<i class="ic i${dict[key]}" title="${esc(key)}"></i>`:'';
+  const before=Number.isFinite(change.eloRate)?change.eloRate:null;
+  const delta=Number.isFinite(change.change)?change.change:null;
+  const after=before!=null&&delta!=null?before+delta:null;
+  return {
+    name:esc(opp&&opp.nickname||'SOLO'),ts:m.date,before,delta,after,
+    result:res.uuid?res.uuid===CFG.uuid?1:-1:0,
+    time:m.forfeited&&res.uuid?'弃权':ms2mmss(res.time),
+    seed:`<span class="seed">${mapIcon(OVW_IDX,seed.overworld)}${mapIcon(NTH_IDX,seed.nether)}</span>`
   };
-  requestAnimationFrame(step);
 }
-
-let __eloCache = null;
-let __eloAnimated = false;
-let __eloNow = 0;
-let __mInflight = false, __mLast = 0;
+let games=[],elo=null;
+function showMatches(){
+  $('matches').innerHTML=games.slice(0,10).map(m=>`<div class="match">
+    <span class="opponent"><b>${m.name}</b></span>
+    <b class="${tone(m.result)}">${['负','平','胜'][m.result+1]}</b><span class="time">${m.time}</span>
+    ${m.seed}<strong class="${tone(m.delta)}">${signed(m.delta)}</strong>${ageLabel(m.ts)}</div>`).join('')||
+      '<div class="empty" style="grid-row:1/-1">暂无近期排位对局</div>';
+  const m=games[0];
+  $('latest').innerHTML=!m?'':`<div class="latest-main">
+    <span class="last-result ${tone(m.result)}">${['负','平','胜'][m.result+1]}</span>
+    <div style="min-width:0"><div class="last-user"><small>vs.</small><b>${m.name}</b></div>
+      <div class="last-details">上一场 · ${m.time} · ${ageLabel(m.ts)}</div></div>
+    ${m.seed}
+    <div class="last-score"><b>${m.after==null?'—':m.after}</b> <em class="${tone(m.delta)}">${signed(m.delta)}</em>
+    <span>${m.after==null?'待结算':tierOf(m.after).label+' · '+m.before+' → '+m.after}</span></div></div>`;
+}
+function paintMCSR(){
+  if(!mcsr)return;
+  const {user:u,matches}=mcsr;
+  elo=Number.isFinite(u.eloRate)?u.eloRate:null;
+  const {tier,label}=tierOf(elo||0);
+  const color=elo==null?'#b9c8dc':tier.color;
+  const style=document.documentElement.style;
+  style.setProperty('--tier',color);
+  style.setProperty('--tier-line',hexA(color,.25));
+  style.setProperty('--tier-soft',hexA(color,.09));
+  put('mcName',u.nickname||CFG.user);put('mcRank','#'+(u.eloRank||'—'));
+  put('mcTier',elo==null?'定级中':label);put('mcElo',elo==null?'—':elo);
+  const peak=Number((u.seasonResult||{}).highest)||0;
+  $('mcPeak').innerHTML=peak?`赛季峰值 <b>${peak}</b>`:'';
+  const stats=u.statistics||{},se=stats.season||{};
+  $('seasonRow').innerHTML=statLine(se,'本季');
+  $('totalRow').innerHTML=statLine(stats.total||{},'总计');
+  const wins=Number((se.wins||{}).ranked)||0,losses=Number((se.loses||{}).ranked)||0;
+  const played=Number((se.playedMatches||{}).ranked)||wins+losses,draws=Math.max(0,played-wins-losses);
+  put('mtPlayed',played);put('mtWin',wins);put('mtLose',losses);put('mtDraw',draws);
+  document.querySelectorAll('.split i').forEach((el,i)=>{
+    const v=[wins,losses,draws][i];el.style.flex=String(v);el.hidden=!v;
+  });
+  games=matches.filter(m=>m.type===2).sort((a,b)=>b.date-a.date).map(prepareMatch);
+  showMatches();drawChart();
+}
+// Fit the range to actual scores. Target information lives outside the plot.
+function drawChart(){
+  if(!mcsr||$('plot').hidden)return;
+  const svg=$('eloSvg'),box=$('chartBox');
+  const w=box.clientWidth,h=box.clientHeight;
+  if(!w||!h)return;
+  const vals=games.filter(m=>m.before!==null).map(m=>m.before).reverse();
+  const latest=games[0]&&games[0].after;
+  if(elo!==null||latest!=null)vals.push(elo!==null?elo:latest);
+  if(vals.length<2){
+    svg.textContent='';put('emptyChart','暂无可绘制的排位记录');hide('emptyChart',false);
+    put('net','');put('goal','');return;
+  }
+  hide('emptyChart',true);
+  const last=vals[vals.length-1],net=last-vals[0];
+  const next=TIERS.find(t=>t.min>last);
+  $('net').innerHTML=`近 ${vals.length-1} 场 <b class="${tone(net)}">${signed(net)} ELO</b>`;
+  $('goal').innerHTML=next?`距 <b style="color:${next.color}">${next.name}</b> 还差 <b style="color:var(--text)">${next.min-last}</b> 分`:'已达最高段位';
+  const font=Math.max(10,parseFloat(getComputedStyle(document.documentElement).fontSize)*1.24);
+  const L=font*3.23,R=w-font*.58,T=font*.91,B=h-font*.69;
+  const low=Math.min(...vals),high=Math.max(...vals),range=Math.max(10,high-low);
+  const step=[2,5,10,20,25,30,40,50,75,100,150,200,250,500,1000,2000].find(t=>t>=range/5)||2000;
+  let lo=Math.floor(low/step)*step,hi=Math.ceil(high/step)*step;
+  if(hi-lo<step*2){lo-=step;hi+=step}
+  const x=i=>+(L+(R-L)*i/(vals.length-1)).toFixed(2);
+  const y=v=>+(T+(hi-v)/(hi-lo)*(B-T)).toFixed(2);
+  const color=tierOf(last).tier.color;
+  let out=`<defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+    <stop stop-color="${color}" stop-opacity=".26"/><stop offset="1" stop-color="${color}" stop-opacity=".008"/></linearGradient></defs>`;
+  for(let value=lo;value<=hi;value+=step){
+    const at=y(value),threshold=TIERS.find(t=>t.min===value);
+    out+=`<text x="${L-font*.72}" y="${at+font*.32}" font-size="${font}" text-anchor="end" fill="${threshold?threshold.color:'#9bacbf'}">${value}</text>
+      <path d="M${L} ${at}H${R}" stroke="${threshold?threshold.color:'#a4bdda'}" stroke-opacity="${threshold ? .56 : .17}" stroke-dasharray="3 5"/>`;
+  }
+  const pts=vals.map((v,i)=>[x(i),y(v)]);
+  out+=`<path d="M${pts.join(' L')}V${B}H${L}Z" fill="url(#area)"/>`;
+  // Split a segment exactly at a tier boundary to preserve the original rank colors.
+  let d='',stroke='';
+  function flush(){
+    if(d)out+=`<path d="${d}" stroke="${stroke}" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="${font*.205}"/>`;
+    d='';
+  }
+  for(let i=1;i<vals.length;i++){
+    const a=vals[i-1],b=vals[i];
+    const cuts=TIERS.map(t=>t.min).filter(t=>t>Math.min(a,b)&&t<Math.max(a,b));
+    if(a>b)cuts.reverse();
+    let from=a,start=x(i-1);
+    for(const to of cuts.concat(b)){
+      const end=to===b?x(i):x(i-1)+(x(i)-x(i-1))*(to-a)/(b-a);
+      const c=tierOf(Math.floor((from+to)/2)).tier.color;
+      if(c!==stroke){flush();stroke=c}
+      if(!d)d=`M${start},${y(from)}`;
+      d+=`L${end},${y(to)}`;from=to;start=end;
+    }
+  }
+  flush();
+  out+=`<circle cx="${R}" cy="${y(last)}" r="${font*.62}" fill="${color}" opacity=".18"/>
+    <circle cx="${R}" cy="${y(last)}" r="${font*.35}" fill="${color}" stroke="#1b2333" stroke-width="1.5"/>`;
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  svg.innerHTML=out;
+}
 async function loadMCSR(){
-  if (__mInflight || Date.now() - __mLast < 60000) return;
-  __mInflight = true;
-  let user, matches;
   try{
-    const [r1, r2] = await Promise.all([
-      fetch(`https://api.mcsrranked.com/users/${CFG.user}`, {cache:"no-store", signal: AbortSignal.timeout(10000)}),
-      fetch(`https://api.mcsrranked.com/users/${CFG.user}/matches?count=30`, {cache:"no-store", signal: AbortSignal.timeout(10000)})
-    ]);
-    if (!r1.ok || !r2.ok) throw new Error("http");
-    user = (await r1.json()).data;
-    matches = (await r2.json()).data;
-    if (!user || !Array.isArray(matches)) throw new Error("bad payload");
-    store.set("mcsr", {t:Date.now(), user, matches});
-    __mLast = Date.now();
+    const url='https://api.mcsrranked.com/users/'+CFG.user;
+    const [profile,recent]=await Promise.all([getJSON(url),getJSON(url+'/matches?count=30')]);
+    if(!profile.data||!Array.isArray(recent.data))throw Error('matches');
+    mcsr={t:Date.now(),user:profile.data,matches:recent.data};
+    store.set('mcsr',mcsr);
+    put('mStatus','');paintMCSR();
   }catch(e){
-    const c = store.get("mcsr", null);
-    if (!c || !c.user) return;
-    user = c.user; matches = c.matches;
-  }finally{ __mInflight = false; }
-  paintMCSR(user, matches);
-}
-function paintMCSR(u, ms){
-  if (!u) return;
-  // 只展示排位：私人房间/休闲（type !== 2）不进折线、近 10 场、最新一局
-  ms = (ms || []).filter(m => m.type === 2);
-  const elo = u.eloRate;
-  const tier = applyTier(elo);
-  $("mcRank").textContent = "#" + (u.eloRank || "—");
-  $("mcName").textContent = u.nickname || CFG.user;
-  if (!window.__eloCounted){ window.__eloCounted = true; countUp($("mcElo"), elo, 1200); }
-  else $("mcElo").textContent = elo ?? "—";
-  const pk = Number((u.seasonResult || {}).highest) || 0;
-  const FLAME = `<path d="M12.6 2.2c.3 2.4-.7 3.6-1.9 4.9-1.2 1.3-2.4 2.5-2.4 4.3a4.3 4.3 0 0 0 8.6 0c0-1.5-.6-2.8-1.5-4-.3 1.2-.9 1.7-1.5 1.4-.7-.4-.4-1.5-.2-2.5.3-1.6-.2-3-1.1-4.1z"/>`;
-  const atPeak = pk && Number(elo) >= pk;
-  $("mcDot").style.display = atPeak ? "none" : "";
-  if (atPeak){
-    $("mcPeak").innerHTML = `<span class="mc-flame"><svg viewBox="0 0 24 24">${FLAME}</svg>PEAK ELO</span>`;
-  } else {
-    $("mcPeak").innerHTML = `<b>${pk || "—"}</b> peak`;
-  }
-
-  const st = u.statistics || {};
-  $("mcSeasonVals").innerHTML = statLine(st.season);
-  $("mcTotalVals").innerHTML = statLine(st.total);
-
-  __eloCache = [ms, elo, tier.color];
-  __eloNow = elo;
-  drawElo(ms, elo, tier.color);
-  renderMatches(ms, st.season);
-  renderLatest(ms);
-}
-
-/* ============ ELO 折线（分段着色） ============ */
-function drawElo(matches, curElo, color){
-  if (!matches || !matches.length) return;
-  const pts = [];
-  for (const m of matches){
-    const c = (m.changes || []).find(x => x.uuid === CFG.uuid);
-    if (c && typeof c.eloRate === "number") pts.push({t:m.date, v:c.eloRate});
-  }
-  pts.sort((a,b) => a.t - b.t);
-  if (pts.length < 2) return;
-  if (curElo != null) pts.push({t: Date.now()/1000, v: curElo});
-
-  const wrap = document.querySelector(".ch-wrap");
-  const rc = wrap.getBoundingClientRect();
-  const W = Math.max(240, Math.round(rc.width));
-  const H = Math.max(90, Math.round(rc.height));
-  $("eloSvg").setAttribute("viewBox", `0 0 ${W} ${H}`);
-
-  const XL = 44, XR = 26, PT = 14, PB = 16;
-  const plotW = W - XL - XR, plotH = H - PT - PB;
-  const vals = pts.map(p => p.v);
-  let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
-
-  const up = TIERS.find(t => t.min > curElo) || null;
-  if (up){
-    const span = Math.max(hi-lo, 20);
-    // 目标段位只在确实接近时才画进来。拉得太远（比如 1016 去够 1200）
-    // 会把纵轴撑成大片空白，折线被压平成波浪
-    if (up.min - (curElo ?? hi) <= 120 && up.min <= hi + span * 0.7){
-      hi = Math.max(hi, up.min);
-    }
-  }
-  const padV = Math.max(6, (hi - lo) * 0.08);
-  lo -= padV; hi += padV;
-  if (hi - lo < 20){ const c = (hi+lo)/2; lo = c-10; hi = c+10; }
-
-  // 步长不绑死整十整百：从常用档里挑一个让刻度落在 4~6 条的，
-  // 分差小时走 5/10，分差大时走 100/200，纵轴始终贴着数据
-  const STEPS = [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000];
-  const spanV = hi - lo;
-  const step = STEPS.find(s => spanV / s <= 5) || 2000;
-  lo = Math.floor(lo / step) * step;
-  hi = Math.ceil(hi / step) * step;
-
-  // 视野内所有段位分界线
-  const tierLines = TIERS.filter(t => t.min > 0 && t.min >= lo && t.min <= hi);
-
-  const nx = i => XL + (i/(pts.length-1)) * plotW;
-  const ny = v => PT + (1 - (v-lo)/(hi-lo)) * plotH;
-
-  // 网格
-  const grid = $("eloGrid");
-  grid.textContent = "";
-  for (let v = lo; v <= hi + 0.001; v += step){
-    // 与段位线重合时刻度照写数字，只是不再画灰色虚线（那条线已经由段位线占据）
-    const atTier = tierLines.some(t => Math.abs(v - t.min) < step * 0.5);
-    const y = ny(v);
-    if (!atTier){
-      const ln = document.createElementNS(NS, "line");
-      ln.setAttribute("x1", XL); ln.setAttribute("x2", W - XR);
-      ln.setAttribute("y1", y); ln.setAttribute("y2", y);
-      ln.setAttribute("stroke", "rgba(255,255,255,.085)");
-      ln.setAttribute("stroke-width", "1");
-      ln.setAttribute("stroke-dasharray", "3 6");
-      grid.appendChild(ln);
-    }
-
-    const tx = document.createElementNS(NS, "text");
-    tx.setAttribute("x", XL - 9);
-    tx.setAttribute("y", y + 4);
-    tx.setAttribute("text-anchor", "end");
-    tx.setAttribute("font-size", "12");
-    tx.setAttribute("font-weight", "600");
-    tx.setAttribute("fill", "rgba(150,161,182,.85)");
-    tx.textContent = v;
-    grid.appendChild(tx);
-  }
-
-  // 段位分界线：右侧标注 "900 · GOLD"
-  const tg = $("eloTierG");
-  tg.textContent = "";
-  for (const t of tierLines){
-    const y = ny(t.min);
-    const ln = document.createElementNS(NS, "line");
-    ln.setAttribute("x1", XL); ln.setAttribute("x2", W - XR);
-    ln.setAttribute("y1", y); ln.setAttribute("y2", y);
-    ln.setAttribute("stroke", t.color);
-    ln.setAttribute("stroke-width", "1.3");
-    ln.setAttribute("stroke-dasharray", "8 5");
-    ln.setAttribute("opacity", ".85");
-    tg.appendChild(ln);
-
-    // 不用底框（Safari 下 getComputedTextLength 与 letter-spacing 的实际渲染宽度
-    // 对不上，框会跑偏），改成给文字描一圈深色描边，压住折线也看得清
-    // 两层文字：底层深色描边打底，上层填色。不用 paint-order，
-    // 老 Safari 不支持时会变成整块深色，这样写两个 text 一定正确
-    const label = t.min + " · " + t.name.toUpperCase();
-    const halo = document.createElementNS(NS, "text");
-    halo.setAttribute("x", W - XR - 6);
-    halo.setAttribute("y", y - 7);
-    halo.setAttribute("text-anchor", "end");
-    halo.setAttribute("font-size", "12");
-    halo.setAttribute("font-weight", "700");
-    halo.setAttribute("fill", "#0a0e15");
-    halo.setAttribute("stroke", "#0a0e15");
-    halo.setAttribute("stroke-width", "4");
-    halo.setAttribute("stroke-linejoin", "round");
-    halo.textContent = label;
-    tg.appendChild(halo);
-
-    const tx = document.createElementNS(NS, "text");
-    tx.setAttribute("x", W - XR - 6);
-    tx.setAttribute("y", y - 7);
-    tx.setAttribute("text-anchor", "end");
-    tx.setAttribute("font-size", "12");
-    tx.setAttribute("font-weight", "700");
-    tx.setAttribute("fill", t.color);
-    tx.textContent = label;
-    tg.appendChild(tx);
-  }
-
-  // 按段位区域切分折线：每条边都在穿越阈值处打断，颜色取该段中点所在区域
-  const xy = pts.map((p,i) => ({x:nx(i), y:ny(p.v), v:p.v}));
-  const thrs = TIERS.map(t => t.min).filter(m => m > 0);
-  const cut = [xy[0]];
-  for (let i = 1; i < xy.length; i++){
-    const a = xy[i-1], b = xy[i];
-    const loV = Math.min(a.v, b.v), hiV = Math.max(a.v, b.v);
-    const cross = thrs.filter(m => m > loV && m < hiV);
-    cross.sort((p,q) => (b.v > a.v ? p - q : q - p));
-    for (const th of cross){
-      const k = (th - a.v) / (b.v - a.v);
-      cut.push({x: a.x + (b.x-a.x)*k, y: a.y + (b.y-a.y)*k, v: th});
-    }
-    cut.push(b);
-  }
-
-  const segs = [];
-  let curSeg = null, curColor = null;
-  for (let i = 1; i < cut.length; i++){
-    const a = cut[i-1], b = cut[i];
-    const c = tierOf((a.v + b.v) / 2).tier.color;
-    if (!curSeg){ curSeg = [a, b]; curColor = c; }
-    else if (c === curColor){ curSeg.push(b); }
-    else { segs.push({color: curColor, pts: curSeg}); curSeg = [a, b]; curColor = c; }
-  }
-  if (curSeg && curSeg.length > 1) segs.push({color: curColor, pts: curSeg});
-
-  const wrapSeg = $("eloSegs");
-  wrapSeg.textContent = "";
-  const anims = [];
-  segs.forEach(sg => {
-    let d = "";
-    sg.pts.forEach((p,k) => { d += (k ? " L " : "M ") + p.x.toFixed(1) + " " + p.y.toFixed(1); });
-    const p = document.createElementNS(NS, "path");
-    p.setAttribute("d", d);
-    p.setAttribute("fill", "none");
-    p.setAttribute("stroke", sg.color);
-    p.setAttribute("stroke-width", "2.3");
-    p.setAttribute("stroke-linejoin", "miter");
-    p.setAttribute("stroke-linecap", "butt");
-    wrapSeg.appendChild(p);
-    anims.push(p);
-  });
-
-  const last = xy[xy.length-1];
-  const dot = $("eloLast");
-  dot.setAttribute("cx", last.x);
-  dot.setAttribute("cy", last.y);
-  dot.setAttribute("fill", color);
-
-  // 生长动画
-  if (!__eloAnimated){
-    __eloAnimated = true;
-    anims.forEach(p => {
-      const L = p.getTotalLength();
-      p.style.transition = "none";
-      p.style.strokeDasharray = L;
-      p.style.strokeDashoffset = L;
-    });
-    requestAnimationFrame(() => {
-      anims.forEach(p => {
-        const L = p.getTotalLength();
-        p.style.transition = `stroke-dashoffset ${(1.1 + L/1400).toFixed(2)}s cubic-bezier(.22,.9,.28,1)`;
-        p.style.strokeDashoffset = 0;
-      });
-    });
-    dot.style.transition = "none";
-    dot.style.opacity = 0;
-    requestAnimationFrame(() => {
-      dot.style.transition = "opacity .4s ease 1.2s";
-      dot.style.opacity = 1;
-    });
-  } else {
-    anims.forEach(p => { p.style.transition = "none"; p.style.strokeDashoffset = 0; p.style.strokeDasharray = "none"; });
-    dot.style.transition = "none";
-    dot.style.opacity = 1;
+    put('mStatus',mcsr?'缓存 · '+clockTime(new Date(mcsr.t)):'暂时离线');
+    if(!mcsr)put('emptyChart','连接恢复后自动更新');
+    throw e;
   }
 }
 
-/* ============ 近 10 场 ============ */
-const OVW_IDX = {VILLAGE:0, SHIPWRECK:1, DESERT_TEMPLE:2, BURIED_TREASURE:3, RUINED_PORTAL:4, JUNGLE_TEMPLE:5};
-const NTH_IDX = {TREASURE:6, BRIDGE:7, HOUSING:8, STABLES:9};
-
-function prettyName(k){
-  if (!k) return "—";
-  return k.toLowerCase().split("_").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
-}
-
-/* 折线右上角：最新一局 */
-function renderLatest(ms){
-  const card = $("ltCard");
-  if (!card) return;
-  if (!ms || !ms.length){ card.style.display = "none"; return; }
-  card.style.display = "";
-  const m = ms[0];
-  const me = CFG.uuid;
-  const res = m.result || {};
-  const opp = (m.players || []).find(x => x.uuid !== me) || {};
-
-  let outcome = "DRAW";
-  if (res.uuid) outcome = res.uuid === me ? "WIN" : "LOSE";
-  $("ltRes").textContent = outcome === "WIN" ? "WON" : outcome === "LOSE" ? "LOST" : "DRAW";
-  $("ltRes").className = "lt-res " + outcome;
-
-  const ff = !!(m.forfeited && res.uuid);
-  $("ltTime").textContent = ff ? "FORFEIT" : ms2mmss(res.time || 0);
-  $("ltAgo").textContent = ago(m.date);
-  $("ltOpp").textContent = opp.nickname || "SOLO";
-
-  const seed = m.seed || {};
-  const setMap = (el, k, map) => {
-    const idx = (k in map) ? map[k] : -1;
-    el.className = "ic lt-ic" + (idx >= 0 ? " i" + idx : "");
-    if (idx < 0){ el.style.backgroundImage = "none"; el.style.background = "rgba(255,255,255,.05)"; }
-    else { el.style.backgroundImage = ""; el.style.background = ""; }
-  };
-  setMap($("ltOvw"), seed.overworld, OVW_IDX);
-  setMap($("ltNth"), seed.nether, NTH_IDX);
-
-  const ch = (m.changes || []).find(c => c.uuid === me) || {};
-  const before = typeof ch.eloRate === "number" ? ch.eloRate : null;
-  const delta = typeof ch.change === "number" ? ch.change : null;
-  const after = (before !== null && delta !== null) ? before + delta : null;
-
-  const t = tierOf(after !== null ? after : (__eloNow || 0));
-  $("ltTier").textContent = t.label.toUpperCase();
-  $("ltElo").textContent = after !== null ? after : "—";
-  $("ltDelta").innerHTML = (delta === null || before === null) ? ""
-    : `<b class="${delta >= 0 ? "up" : "down"}">${delta > 0 ? "+" : ""}${delta}</b> from ${before}`;
-  card.style.setProperty("--tier", t.tier.color);
-}
-
-function renderMatches(ms, season){
-  if (!ms || !ms.length) return;
-  const me = CFG.uuid;
-  const list = ms.slice(0,10).map(m => {
-    const opp = (m.players || []).find(p => p.uuid !== me) || {};
-    const res = m.result || null;
-    const myCh = (m.changes || []).find(c => c.uuid === me);
-    // result.uuid 为空才是平局；平局因分差也可能有 ±1 / ±2 的分值变化，不能按 change 正负判断
-    let outcome = "DRAW";
-    if (res && res.uuid) outcome = res.uuid === me ? "WIN" : "LOSE";
-    // 投降是独立的 forfeited 字段，此时时间列显示 FORFEIT
-    const ff = !!(m.forfeited && res && res.uuid);
-    const timeMs = (res && res.time) || 0;
-    const seed = m.seed || {};
-    return {
-      outcome,
-      solo: !opp.nickname,
-      opp: opp.nickname || "SOLO",
-      time: timeMs,
-      ff,
-      ovw: (seed.overworld in OVW_IDX) ? OVW_IDX[seed.overworld] : -1,
-      nth: (seed.nether in NTH_IDX) ? NTH_IDX[seed.nether] : -1,
-      ts: m.date
-    };
-  });
-
-  // 头部是本赛季累计，不是这 10 场；平局数用 总场次 - 胜 - 负 反推
-  const g = (o,k) => (o && o[k]) || 0;
-  const sw = g(season && season.wins, "ranked");
-  const sl = g(season && season.loses, "ranked");
-  const sp = g(season && season.playedMatches, "ranked") || (sw + sl);
-  const sd = Math.max(0, sp - sw - sl);
-  $("mtPlayed").textContent = sp;
-  $("mtWin").textContent = sw;
-  $("mtLose").textContent = sl;
-  $("mtDraw").textContent = sd;
-
-  $("mtList").innerHTML = list.map((x,i) => {
-    const tc = x.outcome === "WIN" ? "mt-time" : "mt-time dim";
-    return `<div class="mt-row" style="animation-delay:${i*38}ms">
-      <span class="mt-opp"><b class="mt-nm">${esc(x.opp)}</b></span>
-      <span class="mt-res ${x.outcome}">${x.outcome}</span>
-      ${x.ff ? `<span class="mt-time ff">FORFEIT</span>` : `<span class="${tc}">${ms2mmss(x.time)}</span>`}
-      ${x.ovw >= 0 ? `<span class="ic i${x.ovw}"></span>` : `<span class="ic" style="background-image:none;background:rgba(255,255,255,.05)"></span>`}
-      ${x.nth >= 0 ? `<span class="ic i${x.nth}"></span>` : `<span class="ic" style="background-image:none;background:rgba(255,255,255,.05)"></span>`}
-      <span class="mt-ago">${ago(x.ts)}</span>
-    </div>`;
-  }).join("");
-}
-
-/* ============ 轮播 ============ */
-let swapIdx = 0;
-let swapTimer = null;
-let swapLock = 0;
-function syncDots(){}
+let active=location.hash==='#list'?1:store.get('view',0);
+let autoplay=store.get('rotate',true),swapTimer;
 function armSwap(){
   clearTimeout(swapTimer);
-  swapTimer = setTimeout(swapPanes, CFG.swapMs);
+  if(autoplay&&!document.hidden)swapTimer=setTimeout(()=>selectView(1-active),CFG.swapMs);
 }
-function swapPanes(dir){
-  // dir = 1：手指上滑，新页从下面来；dir = -1：手指下滑，新页从上面来
-  if (dir === undefined) dir = 1;
-  const t = performance.now();
-  if (t - swapLock < 900){ armSwap(); return; }   // 动画没走完不接受新的切换
-  swapLock = t;
-
-  const panes = [$("paneChart"), $("paneList")];
-  const cur = panes[swapIdx];
-  const next = panes[1-swapIdx];
-  swapIdx = 1 - swapIdx;
-
-  const enterFrom = dir > 0 ? 107 : -106;   // 新页从哪一侧进入
-  const exitTo    = dir > 0 ? -106 : 107;   // 旧页往哪一侧离开
-
-  next.style.transition = "none";
-  next.style.transform = `translateY(${enterFrom}%)`;
-  next.style.opacity = "0";
-  next.style.pointerEvents = "none";
-  void next.offsetWidth;
-  next.style.transition = "";
-
-  cur.style.transform = `translateY(${exitTo}%)`;
-  cur.style.opacity = "0";
-  cur.style.pointerEvents = "none";
-
-  requestAnimationFrame(() => {
-    next.style.transform = "translateY(0)";
-    next.style.opacity = "1";
-    next.style.pointerEvents = "auto";
-  });
-
-  syncDots();
-  armSwap();          // 手动滑动后也是从这一刻重新计时
+function selectView(i){
+  active=i;
+  hide('plot',!!i);hide('matches',!i);
+  $('chartTab').setAttribute('aria-pressed',String(!i));
+  $('listTab').setAttribute('aria-pressed',String(!!i));
+  if(!autoplay)store.set('view',i);
+  if(!i)drawChart();
+  armSwap();
 }
+function rotation(){
+  $('playGlyph').setAttribute('d',autoplay?'M8 5v14m8-14v14':'M6 4 19 12 6 20Z');
+  const text=autoplay?'暂停轮播':'恢复轮播';
+  $('rotate').setAttribute('aria-label',text);$('rotate').title=text;
+  armSwap();
+}
+$('chartTab').onclick=()=>selectView(0);
+$('listTab').onclick=()=>selectView(1);
+$('rotate').onclick=()=>{
+  autoplay=!autoplay;store.set('rotate',autoplay);store.set('view',active);rotation();
+};
+swipe($('panes'),'both',()=>selectView(1-active));
 
-/* 手势：横滑或竖滑都切换，滑动一次只切一屏 */
-(function swipe(){
-  const el = document.querySelector(".swap");
-  let x0 = 0, y0 = 0, t0 = 0, down = false;
-  el.addEventListener("pointerdown", e => {
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-    down = true; x0 = e.clientX; y0 = e.clientY; t0 = performance.now();
-  });
-  el.addEventListener("pointerup", e => {
-    if (!down) return;
-    down = false;
-    if (performance.now() - t0 > 900) return;
-    const dx = e.clientX - x0, dy = e.clientY - y0;
-    const ax = Math.abs(dx), ay = Math.abs(dy);
-    if (ay > ax && ay > 42) swapPanes(dy < 0 ? 1 : -1);
-    else if (ax > ay && ax > 56) swapPanes(dx < 0 ? 1 : -1);
-  });
-  el.addEventListener("pointercancel", () => { down = false; });
-})();
 
-/* ============ 启动 ============ */
-tickClock(); setInterval(tickClock, 1000);
-renderSchedule(); setInterval(renderSchedule, 60000);
-loadWeather(); setInterval(loadWeather, 1800000);
-loadMCSR(); setInterval(loadMCSR, 300000);
-loadPlug(); setInterval(loadPlug, 3000);
-armSwap();
-
-window.addEventListener("resize", () => {
-  clearTimeout(window.__rz);
-  window.__rz = setTimeout(() => {
-    if (__eloCache) drawElo.apply(null, __eloCache);
-    if (__wx) paintWeather(__wx);
-  }, 280);
+// A fetch returns only after the body is read. Each source can have one poll in flight.
+async function getJSON(url,ms=12000){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),ms);
+  try{
+    const r=await fetch(url,{cache:'no-store',signal:controller.signal});
+    if(!r.ok)throw Error('HTTP '+r.status);
+    return await r.json();
+  }finally{clearTimeout(timer)}
+}
+const ports={fn:loadPlug,interval:3000};
+const wx={fn:loadWeather,interval:1800000};
+const rank={fn:loadMCSR,interval:300000};
+const polls=[wx,rank,ports];
+function allowed(p){return !document.hidden&&(p!==ports||CX.idx===1)}
+async function refresh(p,force=false){
+  clearTimeout(p.timer);
+  if(!allowed(p)||p.busy)return;
+  const wait=(p.due||0)-Date.now();
+  if(!force&&wait>0){p.timer=setTimeout(()=>refresh(p),wait);return}
+  p.busy=true;
+  try{
+    await p.fn();p.failures=0;p.due=Date.now()+p.interval;
+  }catch(e){
+    p.failures=Math.min(5,(p.failures||0)+1);
+    p.due=Date.now()+Math.min(p===ports?60000:300000,(p===ports?3000:15000)*Math.pow(2,p.failures-1));
+  }finally{
+    p.busy=false;
+    if(allowed(p))p.timer=setTimeout(()=>refresh(p),Math.max(100,p.due-Date.now()));
+  }
+}
+let ticker,resize;
+function tick(){
+  clearTimeout(ticker);
+  if(document.hidden)return;
+  clockTick();ticker=setTimeout(tick,1010-Date.now()%1000);
+}
+function suspend(){
+  clearTimeout(ticker);clearTimeout(swapTimer);
+  polls.forEach(p=>clearTimeout(p.timer));
+}
+function resume(){
+  if(document.hidden)return;
+  minuteKey='';hourKey='';tick();armSwap();
+  polls.forEach(p=>refresh(p));
+  drawChart();
+}
+window.addEventListener('resize',()=>{
+  clearTimeout(resize);resize=setTimeout(drawChart,160);
 });
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden){ tickClock(); renderSchedule(); loadWeather(); loadMCSR(); loadPlug(); }
-});
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-
-// 调试：#plug 直接看充电桩页
-if (location.hash === "#plug") cxGo(1);
-
-// 调试：#list 直接看列表页
-if (location.hash === "#list"){
-  const c = $("paneChart"), l = $("paneList");
-  c.classList.remove("active"); l.classList.add("active");
-  c.style.transform = "translateY(-106%)"; c.style.opacity = "0";
-  l.style.transform = "translateY(0)"; l.style.opacity = "1"; l.style.pointerEvents = "auto";
-  swapIdx = 1;
-  syncDots();
+document.addEventListener('visibilitychange',()=>document.hidden?suspend():resume());
+window.addEventListener('pagehide',suspend);
+window.addEventListener('pageshow',e=>{if(e.persisted)resume()});
+window.addEventListener('online',()=>polls.forEach(p=>refresh(p,true)));
+showClock();
+try{unlock(localStorage.getItem(TT_LSK),true)}catch(e){}
+try{
+  weather=store.get('weather',null);
+  if(weather){weatherStale=Date.now()-weather.t>1800000;paintWeather()}
+}catch(e){weather=null}
+try{
+  mcsr=store.get('mcsr',null);
+  if(mcsr){put('mStatus','缓存 · '+clockTime(new Date(mcsr.t)));paintMCSR()}
+}catch(e){mcsr=null}
+if(location.hash==='#plug')cxGo(1);
+rotation();selectView(active);resume();
+if('serviceWorker' in navigator && /https?:/.test(location.protocol)){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }
+
+
+
 </script>
 </body>
 </html>
