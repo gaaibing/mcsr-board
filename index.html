@@ -79,18 +79,22 @@ h1{font-size:3.12rem;font-weight:700;letter-spacing:-.035em;overflow:hidden;text
 #mcRank{font-size:1.82rem;font-weight:600;color:#b8c8df;margin-left:auto}
 .score{margin:.56rem 0 .65rem;line-height:1;color:var(--tier)}
 #mcElo{font-size:3.45rem;font-weight:680;letter-spacing:-.03em}
-.unit{margin:.98rem 0 0 .54rem;font-size:1.27rem;font-weight:650;letter-spacing:.04em}
+.unit{margin:1.05rem 0 0 .54rem;font-size:1.5rem;font-weight:550;color:#bfccde}
 .badge{font-size:1.49rem;margin-left:1.45rem;gap:.42rem;white-space:nowrap;border:1px solid var(--tier-line,#ffd07849);background:var(--tier-soft,#ffd07812);padding:.45rem .85rem .45rem .6rem;border-radius:2rem}
 .badge svg{width:1.65rem;height:1.65rem}
 .server{font-size:1.05rem;font-weight:650;letter-spacing:.11em;color:var(--muted);gap:.53rem}
 .server img{width:1.6rem;height:1.6rem;image-rendering:pixelated}
-#mcPeak{font-size:1.22rem;letter-spacing:0;margin-left:auto;font-weight:500}
-#mcPeak b{color:var(--tier);margin-left:.36rem}
+#mcPeak{display:flex;margin-left:auto;white-space:nowrap}
+.mc-flame{display:inline-flex;align-items:center;gap:.32rem;padding:.38rem .86rem .38rem .6rem;border-radius:99px;color:#fff;background:linear-gradient(100deg,#ff8a1e,#ff3d28);font-size:1.03rem;font-weight:800;letter-spacing:.09em;line-height:1;box-shadow:0 6px 18px -9px #ff5a1ef2,inset 0 1px 0 #ffffff47}
+.mc-flame svg{width:1.4rem;height:1.4rem;fill:currentColor}
+.peak-value{font-size:1.24rem;font-weight:500;color:var(--muted)}
+.peak-value b{color:var(--text);font-size:1.4rem;margin-right:.15rem}
 .stats{border-top:1px solid var(--line);padding-top:1.04rem;display:grid;gap:.54rem}
-.stat-row{display:grid;grid-template-columns:.78fr .87fr 1.06fr 1.13fr 1.14fr .95fr;text-align:center;align-items:center;font-size:1.62rem;font-weight:640}
+.stat-row{display:grid;grid-template-columns:1.12fr .97fr 1.08fr 1.08fr 1fr .72fr;text-align:center;align-items:center;font-size:1.62rem;font-weight:640}
 .stat-row span:first-child{text-align:left}
 .stat-row span:last-child{text-align:right}
-.stat-row:first-child,.stat-row span:first-child{font-size:1.23rem;color:var(--muted);font-weight:500}
+.stat-row:first-child{font-size:1.35rem;color:var(--muted);font-weight:550;line-height:1.05}
+.stat-row span:first-child{font-size:1.16rem;letter-spacing:.09em;color:var(--muted);font-weight:700}
 #totalRow{color:#becee3;font-size:1.51rem;font-weight:550}
 #seasonRow span:first-child{color:var(--blue)}
 .weather{grid-area:weather;justify-content:space-between}
@@ -164,8 +168,10 @@ h1{font-size:3.12rem;font-weight:700;letter-spacing:-.035em;overflow:hidden;text
 #mStatus{margin-left:auto;font-size:1.08rem;color:#ffc995}
 #rotate{justify-content:center;width:3.2rem;height:3.2rem;border-radius:1rem;margin-left:-1rem}
 #rotate svg{stroke-width:2.6;width:1.67rem;height:1.67rem}
-.totals{justify-content:space-between;margin:1.25rem 0 .92rem;color:var(--muted);font-size:1.32rem}
-.totals b{font-size:1.68rem;color:var(--text);margin-right:.12rem;font-weight:620}
+.totals{justify-content:space-between;margin:1.25rem 0 .92rem;color:var(--muted);font-size:1.16rem;font-weight:680;letter-spacing:.075em;align-items:baseline}
+.totals span{white-space:nowrap}
+.totals b{font-size:1.68rem;color:var(--text);margin-right:.08rem;font-weight:680;letter-spacing:0}
+.totals span:first-child b{margin:0 .25rem}
 .totals .win b,.win{color:var(--green)}
 .totals .loss b,.loss{color:var(--red)}
 .totals .draw b,.draw{color:#95baff}
@@ -190,14 +196,18 @@ h1{font-size:3.12rem;font-weight:700;letter-spacing:-.035em;overflow:hidden;text
 #latest{border-top:1px solid var(--line);padding-top:1.4rem}
 #latest:empty{display:none}
 .latest-main{gap:1.05rem}
-.last-result{font-size:1.62rem;font-weight:650;width:3.8rem;height:3.8rem;display:grid;place-items:center;border-radius:1.18rem;background:#93b8fe1c}
+.result{font-size:1.29rem;font-weight:800;letter-spacing:.08em;text-align:center;white-space:nowrap}
+.forfeit{font-size:1.09rem;color:var(--low);letter-spacing:.055em;font-weight:750;white-space:nowrap}
+.last-result{flex:none;width:6.3rem;height:3.4rem;display:grid;place-items:center;border-radius:.9rem;background:#93b8fe1c}
 .last-result.win{background:#54e4b31a}
 .last-result.loss{background:#ff8d961a}
 .last-user{font-size:1.69rem;font-weight:630;gap:.48rem}
 .last-user small{font-weight:400;color:var(--muted)}
 .last-details,.last-score span{font-size:1.2rem;color:var(--muted);margin-top:.38rem;display:block}
 .last-score{margin-left:auto;text-align:right;white-space:nowrap}
-.last-score b{font-size:1.8rem}
+.elo-line{display:flex;align-items:center;justify-content:flex-end;gap:.46rem}
+.lt-dia{width:1.7rem;height:1.7rem;flex:none}
+.last-score b{font-size:1.8rem;color:var(--text)}
 .last-score em{font-size:1.37rem;font-style:normal;font-weight:600}
 .seed{gap:.55rem}
 .ic{
@@ -218,7 +228,7 @@ h1{font-size:3.12rem;font-weight:700;letter-spacing:-.035em;overflow:hidden;text
 .ic{width:2.16rem;height:2.16rem;border-radius:.44rem;display:inline-block}
 .latest-main .ic{width:2.75rem;height:2.75rem}
 #matches{display:grid;grid-template-rows:repeat(10,1fr);padding-top:.88rem}
-.match{display:grid;grid-template-columns:1.7fr .42fr .7fr .74fr .5fr .54fr;gap:.59rem;align-items:center;font-size:1.3rem;border-bottom:1px solid #aec4ed11}
+.match{display:grid;grid-template-columns:minmax(0,1fr) 5.9rem 6.65rem 5.8rem 4.2rem 6.1rem;gap:.59rem;align-items:center;font-size:1.3rem;border-bottom:1px solid #aec4ed11}
 .match:last-child{border-bottom:0}
 .opponent{min-width:0}
 .opponent b,.last-user b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -251,7 +261,7 @@ h1{font-size:3.12rem;font-weight:700;letter-spacing:-.035em;overflow:hidden;text
   .match time,.last-details,.last-score span{font-size:1.31rem}
   .plot-meta{font-size:1.4rem}
   .totals b{font-size:1.85rem}
-  .totals{font-size:1.45rem}
+  .totals{font-size:1.23rem}
   .tabs button{font-size:1.8rem}
 }
 @media(min-aspect-ratio:3/2){.tile:not(.clock){padding-left:2.25rem;padding-right:2.25rem}.wx-facts,.sun{font-size:1.32rem}.stats{gap:.48rem}}
@@ -310,14 +320,25 @@ h1{font-size:3.12rem;font-weight:700;letter-spacing:-.035em;overflow:hidden;text
       <img class="head" src="data:image/png;base64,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" alt="gaaibing-v2-navy 立体头像">
       <div class="identity">
         <div class="username"><h1 id="mcName">gaaib1ng</h1><span class="country">CN</span><span id="mcRank">#—</span></div>
-        <div class="score"><b id="mcElo">—</b><span class="unit">ELO</span><span class="badge">          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l7 5v10l-7 5-7-5V7l7-5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 7.5l3.2 2.4v4.2L12 16.5l-3.2-2.4v-4.2L12 7.5z" fill="currentColor" opacity=".32"/></svg> <b id="mcTier">定级中</b></span></div>
-        <div class="server"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAABYUlEQVR42u2cTQrCMBCFJ9ILeBAXXXgdjyF4AsFjeB0XXXgQLyDElRCE1KTTSVLyvZWiTeDxvuZnmooghBBqVs5777HhxxTn3PfzDjvmhUE5iO0PY7dGvJ4TCQIxAw2xH873YbVObqe3SbvaPsJrwttLiBsJAjEjxEJdxkd2w9fp+Dfyc+2G18euye0j1iYJArHKiKXGPyXaqZFP+Z8WHxKEQY0i1oqWoEuCQGwDiKVMHK1GFRKEQRjEPUgzk9YugnOHfBIEYh3PpFMXqzVxI0EYJDaFQ6vqQ0sKqxoSKSKSIBCrUNVYa8u1xKikXTSTIAxqaKKYu+2pjf9aa0ISBGIb2XLNjfCS2jwJArGOdxRLj2IkCIMwiJl06YcJSBAGdYaY5iHx1L0dTeGR/SAQk21XNUqcwxDjKoZQ1QAxThxKpdOHJAjEjM7N94Ybh3pBzAix8AuvqeDVFCCGEEKoI30ANkihgZDZ1T4AAAAASUVORK5CYII=" alt="">MCSR RANKED<span id="mcPeak"></span></div>
+        <div class="score">
+          <b id="mcElo">—</b><span class="unit">elo</span>
+          <span class="badge">          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l7 5v10l-7 5-7-5V7l7-5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 7.5l3.2 2.4v4.2L12 16.5l-3.2-2.4v-4.2L12 7.5z" fill="currentColor" opacity=".32"/></svg> <b id="mcTier">定级中</b></span>
+          <span id="mcPeak"></span>
+        </div>
+        <div class="server"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAABYUlEQVR42u2cTQrCMBCFJ9ILeBAXXXgdjyF4AsFjeB0XXXgQLyDElRCE1KTTSVLyvZWiTeDxvuZnmooghBBqVs5777HhxxTn3PfzDjvmhUE5iO0PY7dGvJ4TCQIxAw2xH873YbVObqe3SbvaPsJrwttLiBsJAjEjxEJdxkd2w9fp+Dfyc+2G18euye0j1iYJArHKiKXGPyXaqZFP+Z8WHxKEQY0i1oqWoEuCQGwDiKVMHK1GFRKEQRjEPUgzk9YugnOHfBIEYh3PpFMXqzVxI0EYJDaFQ6vqQ0sKqxoSKSKSIBCrUNVYa8u1xKikXTSTIAxqaKKYu+2pjf9aa0ISBGIb2XLNjfCS2jwJArGOdxRLj2IkCIMwiJl06YcJSBAGdYaY5iHx1L0dTeGR/SAQk21XNUqcwxDjKoZQ1QAxThxKpdOHJAjEjM7N94Ybh3pBzAix8AuvqeDVFCCGEEKoI30ANkihgZDZ1T4AAAAASUVORK5CYII=" alt="">MCSR RANKED</div>
       </div>
     </div>
     <div class="stats" role="table" aria-label="排位统计">
-      <div class="stat-row" role="row"><span></span><span>胜率</span><span>最快</span><span>平均</span><span>最高连胜</span><span>投降率</span></div>
-      <div class="stat-row" id="seasonRow" role="row"><span>本季</span></div>
-      <div class="stat-row" id="totalRow" role="row"><span>总计</span></div>
+      <div class="stat-row" role="row">
+        <span role="columnheader" aria-label="统计范围"></span>
+        <span role="columnheader" title="胜率">wr</span>
+        <span role="columnheader" title="个人最佳完赛时间">pb</span>
+        <span role="columnheader" title="平均完赛时间">avg</span>
+        <span role="columnheader" title="最高连胜">wst</span>
+        <span role="columnheader" title="投降率">ffr</span>
+      </div>
+      <div class="stat-row" id="seasonRow" role="row"><span>SEASON</span></div>
+      <div class="stat-row" id="totalRow" role="row"><span>TOTAL</span></div>
     </div>
   </section>
 
@@ -372,10 +393,10 @@ h1{font-size:3.12rem;font-weight:700;letter-spacing:-.035em;overflow:hidden;text
       </button>
     </div>
     <div class="totals">
-      <span>本季 <b id="mtPlayed">—</b> 场</span>
-      <span class="win"><b id="mtWin">—</b> 胜</span>
-      <span class="loss"><b id="mtLose">—</b> 负</span>
-      <span class="draw"><b id="mtDraw">—</b> 平</span>
+      <span>SEASON <b id="mtPlayed">—</b> MATCHES</span>
+      <span class="win"><b id="mtWin">—</b> W</span>
+      <span class="loss"><b id="mtLose">—</b> L</span>
+      <span class="draw"><b id="mtDraw">—</b> D</span>
     </div>
     <div class="split" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="panes" id="panes">
@@ -1034,6 +1055,7 @@ async function loadWeather(){
 // The two views share a single immutable snapshot of the last ranked games.
 const signed=n=>n==null?'—':(n>0?'+':'')+n;
 const tone=n=>n>0?'win':n<0?'loss':'draw';
+const outcomeLabel=n=>n>0?'WON':n<0?'LOSE':'DRAW';
 const ageLabel=ts=>`<time data-ts="${Number(ts)}">${elapsedLabel(ts)}</time>`;
 function statLine(s,label){
   const g=o=>o&&o.ranked||0;
@@ -1054,7 +1076,7 @@ function prepareMatch(m){
   return {
     name:esc(opp&&opp.nickname||'SOLO'),ts:m.date,before,delta,after,
     result:res.uuid?res.uuid===CFG.uuid?1:-1:0,
-    time:m.forfeited&&res.uuid?'弃权':ms2mmss(res.time),
+    time:m.forfeited&&res.uuid?'<span class="forfeit">FORFEIT</span>':ms2mmss(res.time),
     seed:`<span class="seed">${mapIcon(OVW_IDX,seed.overworld)}${mapIcon(NTH_IDX,seed.nether)}</span>`
   };
 }
@@ -1062,16 +1084,16 @@ let games=[],elo=null;
 function showMatches(){
   $('matches').innerHTML=games.slice(0,10).map(m=>`<div class="match">
     <span class="opponent"><b>${m.name}</b></span>
-    <b class="${tone(m.result)}">${['负','平','胜'][m.result+1]}</b><span class="time">${m.time}</span>
+    <b class="result ${tone(m.result)}">${outcomeLabel(m.result)}</b><span class="time">${m.time}</span>
     ${m.seed}<strong class="${tone(m.delta)}">${signed(m.delta)}</strong>${ageLabel(m.ts)}</div>`).join('')||
       '<div class="empty" style="grid-row:1/-1">暂无近期排位对局</div>';
   const m=games[0];
   $('latest').innerHTML=!m?'':`<div class="latest-main">
-    <span class="last-result ${tone(m.result)}">${['负','平','胜'][m.result+1]}</span>
+    <span class="last-result result ${tone(m.result)}">${outcomeLabel(m.result)}</span>
     <div style="min-width:0"><div class="last-user"><small>vs.</small><b>${m.name}</b></div>
       <div class="last-details">上一场 · ${m.time} · ${ageLabel(m.ts)}</div></div>
     ${m.seed}
-    <div class="last-score"><b>${m.after==null?'—':m.after}</b> <em class="${tone(m.delta)}">${signed(m.delta)}</em>
+    <div class="last-score"><div class="elo-line" style="color:${tierOf(m.after??elo??0).tier.color}"><svg class="lt-dia" viewBox="0 0 24 24"><path d="M12 2.5 20 12l-8 9.5L4 12z" fill="currentColor" opacity=".26"/><path d="M12 2.5 20 12l-8 9.5L4 12z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 6.6 16.3 12 12 17.4 7.7 12z" fill="currentColor" opacity=".5"/></svg><b>${m.after==null?'—':m.after}</b> <em class="${tone(m.delta)}">${signed(m.delta)}</em></div>
     <span>${m.after==null?'待结算':tierOf(m.after).label+' · '+m.before+' → '+m.after}</span></div></div>`;
 }
 function paintMCSR(){
@@ -1087,10 +1109,13 @@ function paintMCSR(){
   put('mcName',u.nickname||CFG.user);put('mcRank','#'+(u.eloRank||'—'));
   put('mcTier',elo==null?'定级中':label);put('mcElo',elo==null?'—':elo);
   const peak=Number((u.seasonResult||{}).highest)||0;
-  $('mcPeak').innerHTML=peak?`赛季峰值 <b>${peak}</b>`:'';
+  const atPeak=peak>0&&elo!==null&&elo>=peak;
+  $('mcPeak').innerHTML=atPeak
+    ? '<span class="mc-flame" title="当前分数为赛季最高分"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 2.2c.3 2.4-.7 3.6-1.9 4.9-1.2 1.3-2.4 2.5-2.4 4.3a4.3 4.3 0 0 0 8.6 0c0-1.5-.6-2.8-1.5-4-.3 1.2-.9 1.7-1.5 1.4-.7-.4-.4-1.5-.2-2.5.3-1.6-.2-3-1.1-4.1z"/></svg>PEAK ELO</span>'
+    : peak>0?`<span class="peak-value" title="赛季最高分"><b>${peak}</b> peak elo</span>`:'';
   const stats=u.statistics||{},se=stats.season||{};
-  $('seasonRow').innerHTML=statLine(se,'本季');
-  $('totalRow').innerHTML=statLine(stats.total||{},'总计');
+  $('seasonRow').innerHTML=statLine(se,'SEASON');
+  $('totalRow').innerHTML=statLine(stats.total||{},'TOTAL');
   const wins=Number((se.wins||{}).ranked)||0,losses=Number((se.loses||{}).ranked)||0;
   const played=Number((se.playedMatches||{}).ranked)||wins+losses,draws=Math.max(0,played-wins-losses);
   put('mtPlayed',played);put('mtWin',wins);put('mtLose',losses);put('mtDraw',draws);
